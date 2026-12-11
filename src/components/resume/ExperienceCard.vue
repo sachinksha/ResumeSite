@@ -13,7 +13,12 @@
       <p v-if="experience.role" class="role">{{ experience.role }}</p>
       <p v-if="experience.impactSummary" class="impact-summary">{{ experience.impactSummary }}</p>
       <ul v-if="experience.highlights?.length" class="highlights-list">
-        <li v-for="(highlight, index) in experience.highlights" :key="index" class="highlight-item">{{ highlight }}</li>
+        <li v-for="(highlight, index) in experience.highlights" :key="index" class="highlight-item">
+          {{ highlight.text }}
+          <ul v-if="highlight.points.length" class="highlight-points">
+            <li v-for="point in highlight.points" :key="point">{{ point }}</li>
+          </ul>
+        </li>
       </ul>
       <div v-if="experience.techStack.length > 0" class="tech-stack">
         <span class="tech-label">Tech Stack:</span>
@@ -103,12 +108,36 @@ defineProps<{
 .highlights-list {
   margin: 0 0 var(--spacing-sm) 1.1rem;
   padding: 0;
+  list-style: disc;
   color: var(--color-text-secondary);
 }
 
 .highlight-item {
   margin-bottom: var(--spacing-xs);
   line-height: 1.6;
+}
+
+.highlight-points {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2px var(--spacing-md);
+  margin: var(--spacing-xs) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.highlight-points li {
+  position: relative;
+  padding-left: 1rem;
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.highlight-points li::before {
+  content: '–';
+  position: absolute;
+  left: 0;
+  color: var(--color-primary);
 }
 
 .tech-stack {

@@ -1,5 +1,5 @@
 import * as XLSX from 'xlsx'
-import type { ResumeData, PersonalInfo, WorkExperience, Education, Skill, Language, Achievement, Project, Interest } from '../types/resume'
+import type { ResumeData, PersonalInfo, WorkExperience, Education, Skill, Language, Achievement, Project, Interest, Highlight, KeyMetric, SkillGroup } from '../types/resume'
 
 function excelSerialToDate(serial: number): string {
   const date = new Date((serial - 25569) * 86400000)
@@ -87,6 +87,10 @@ function buildPersonalInfoFromMap(map: Map<string, string>): PersonalInfo {
       return v ? Number(v) : null
     })(),
     designation: getMapValue(map, 'designation'),
+    headline: getMapValue(map, 'headline'),
+    nationality: getMapValue(map, 'nationality'),
+    relocation: getMapValue(map, 'relocation'),
+    cvDocument: getMapValue(map, 'cv document', 'cv pdf', 'resume pdf'),
     highestEducation: getMapValue(map, 'highest education', 'highest education '),
     totalExperience: getMapValue(map, 'total work experience', 'total experience', 'work experience'),
     noticePeriod: getMapValue(map, 'notice period'),
@@ -108,11 +112,20 @@ function findRowIndex(rows: Record<number, string[]>, max: number, predicate: (r
   return -1
 }
 
-function parseListCell(value: string): string[] {
-  return value
-    .split(/\r?\n|;|•\s*/)
-    .map(entry => entry.trim())
-    .filter(Boolean)
+/**
+ * Highlights, one per line (or separated by ";"). A line starting with "-" or "–" is a sub-point
+ * of the highlight above it, e.g. an outcome under the work that produced it.
+ */
+export function parseHighlights(value: string): Highlight[] {
+  const out: Highlight[] = []
+  for (const raw of value.split(/\r?\n|;/)) {
+    const line = raw.trim()
+    if (!line) continue
+    const sub = /^[-–]\s*(.+)$/.exec(line)
+    if (sub && out.length > 0) out[out.length - 1].points.push(sub[1].trim())
+    else out.push({ text: line.replace(/^•\s*/, ''), points: [] })
+  }
+  return out
 }
 
 function parseWorkExperience(dataRows: string[][]): WorkExperience[] {
@@ -145,7 +158,7 @@ function parseWorkExperience(dataRows: string[][]): WorkExperience[] {
     location: row[ci.location] || '',
     aboutCompany: row[ci.aboutCompany] || '',
     impactSummary: row[ci.impactSummary] || '',
-    highlights: ci.highlights >= 0 ? parseListCell(row[ci.highlights] || '') : [],
+    highlights: ci.highlights >= 0 ? parseHighlights(row[ci.highlights] || '') : [],
     from: tryParseDate(row[ci.from] || ''),
     to: tryParseDate(row[ci.to] || ''),
     isPresent: false,
@@ -297,6 +310,10 @@ function parseSingleSheet(workbook: XLSX.WorkBook): ResumeData {
 
   return {
     personalInfo,
+    profile: [],
+    keyMetrics: [],
+    expertise: [],
+    technicalSkills: [],
     workExperience,
     topSkills: skills,
     education,
@@ -361,12 +378,27 @@ function parseMultiSheet(workbook: XLSX.WorkBook): ResumeData {
     const rows = readSheet('Projects')
     if (rows.length <= 1) return []
     const [, ...data] = rows
+    const header = rows[0].map(h => h.toLowerCase())
+    const at = (name: string) => header.findIndex(h => h.includes(name))
+    const source = at('source')
+    const stats = at('stats')
     return data.filter(r => r.length >= 1).map(row => ({
       name: row[0] || '',
       description: row[1] || '',
       link: row[2] || undefined,
+      source: (source >= 0 && row[source]) || undefined,
+      statsApp: (stats >= 0 && row[stats]) || undefined,
     }))
   }
+
+  // Optional sheets from the newer CV layout. Each has a header row.
+  const column = (name: string): string[] => readSheet(name).slice(1).map(r => r[0]).filter(Boolean)
+  const keyMetrics: KeyMetric[] = readSheet('Key Metrics').slice(1)
+    .filter(r => r[0] && r[1])
+    .map(r => ({ value: r[0], label: r[1] }))
+  const technicalSkills: SkillGroup[] = readSheet('Technical Skills').slice(1)
+    .filter(r => r[0] && r[1])
+    .map(r => ({ group: r[0], items: r[1].split(',').map(x => x.trim()).filter(Boolean) }))
 
   const parseInterests = (): Interest[] => {
     const rows = readSheet('Interests')
@@ -380,6 +412,10 @@ function parseMultiSheet(workbook: XLSX.WorkBook): ResumeData {
 
   return {
     personalInfo,
+    profile: column('Profile'),
+    keyMetrics,
+    expertise: column('Expertise'),
+    technicalSkills,
     workExperience,
     topSkills: skills,
     education,

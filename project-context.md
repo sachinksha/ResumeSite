@@ -22,16 +22,20 @@ A placeholder photo lives at `public/resume-photo.svg`. The Excel's "Photo" fiel
 1. **My CV** (`/`) — auto-loads `resume-data.xlsx` on mount and renders the resume with current settings applied.
 2. **Settings** (`/settings`) — Field visibility toggles, address detail mode (summary/detailed), theme (light/dark), import/export panel (template download, Excel upload for testing, photo upload/URL, PDF export). Includes a live preview of the resume.
 
-### Excel Format (8-sheet multi-sheet template)
+### Excel Format (multi-sheet template)
 | Sheet | Columns |
 |---|---|
-| Personal Info | Field, Value |
-| Work Experience | Company, Designation, Tech Stack, Role, Location, About Company, From, To, Present |
+| Personal Info | Field, Value (also Headline, Nationality, Relocation, CV Document) |
+| Profile | Point (one bullet per row; falls back to Introduction when empty) |
+| Key Metrics | Value, Label (e.g. "9.8M+", "EMI cardholders enabled at checkout") |
+| Expertise | Area |
+| Technical Skills | Group, Items (comma-separated) |
+| Work Experience | Company, Designation, Tech Stack, Role, Location, About Company, Impact Summary, Highlights, From, To, Present |
 | Skills | Skill |
 | Education | Degree, College, Location, Passed |
 | Languages | Language, Proficiency |
 | Achievements | Achievement, Description |
-| Projects | Project, Description |
+| Projects | Project, Description, Link, Source, Stats (an app id in game-telemetry: shows live games played) |
 | Interests | Interest, Description |
 
 ### Parser
@@ -54,7 +58,12 @@ A placeholder photo lives at `public/resume-photo.svg`. The Excel's "Photo" fiel
 - Settings page allows direct image upload (PNG/JPG/WebP → base64 data URL) or URL input.
 - `store.setPhoto()` is independent of Excel load so re-uploading Excel doesn't clear a manually-set photo.
 
+Highlights: one per line. A line starting with "- " is a sub-point (an outcome) of the highlight above it.
+
+Profile, Key Metrics, Expertise and Technical Skills are optional, so older files still load.
+
 ## Changelog
+- December 2026: content from the new professionally written CV. Professional Profile with a key-metrics strip, Areas of Expertise, grouped Technical Proficiencies, highlights with sub-points, a headline and relocation line in the header, a "Download CV (PDF)" button (`public/Sachin_Kiran_Shah_CV.pdf`), and live play numbers for the games from game-telemetry.
 - Added richer work-experience content support with impact summary and highlights fields.
 - Extended Excel template and export flow to include sample placeholder content for stronger resume storytelling.
 - Updated resume rendering to display experience impact and highlights in the UI.

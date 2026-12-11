@@ -10,6 +10,9 @@ export interface FieldVisibility {
   noticePeriod: boolean
   linkedIn: boolean
   github: boolean
+  keyMetrics: boolean
+  expertise: boolean
+  technicalSkills: boolean
   skills: boolean
   languages: boolean
   achievements: boolean
@@ -47,6 +50,9 @@ export const defaultFieldVisibility: FieldVisibility = {
   noticePeriod: true,
   linkedIn: true,
   github: true,
+  keyMetrics: true,
+  expertise: true,
+  technicalSkills: true,
   skills: true,
   languages: true,
   achievements: true,

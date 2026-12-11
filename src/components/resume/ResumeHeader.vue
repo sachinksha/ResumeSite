@@ -5,11 +5,13 @@
     </div>
     <div class="header-main">
       <h1 class="name">{{ personalInfo.firstName }} {{ personalInfo.lastName }}</h1>
-      <p class="designation">{{ personalInfo.designation }}</p>
+      <p class="designation">{{ personalInfo.headline || personalInfo.designation }}</p>
+      <p v-if="metaLine" class="header-meta-line">{{ metaLine }}</p>
       <p class="subtitle">
         {{ personalInfo.highestEducation }}
         <template v-if="personalInfo.totalExperience"> | {{ personalInfo.totalExperience }}</template>
       </p>
+      <a v-if="personalInfo.cvDocument" :href="personalInfo.cvDocument" class="cv-download no-print" download>Download CV (PDF)</a>
     </div>
     <div class="header-contact">
       <a v-if="personalInfo.email" :href="`mailto:${personalInfo.email}`" class="contact-link">{{ personalInfo.email }}</a>
@@ -21,14 +23,22 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
 import type { PersonalInfo } from '../../types/resume'
 import { useSettingsStore } from '../../stores/settingsStore'
 
-defineProps<{
+const props = defineProps<{
   personalInfo: PersonalInfo
 }>()
 
 const settings = useSettingsStore()
+
+/** "Mysuru, India | Indian National | Open to Relocate to …", from whichever parts are set. */
+const metaLine = computed(() => {
+  const p = props.personalInfo
+  const place = settings.fieldVisibility.address ? p.addressSummary || p.address : ''
+  return [place, p.nationality, p.relocation].filter(Boolean).join(' | ')
+})
 </script>
 
 <style scoped>
@@ -73,6 +83,28 @@ const settings = useSettingsStore()
   color: var(--color-primary);
   font-weight: 500;
   margin-bottom: var(--spacing-xs);
+}
+
+.header-meta-line {
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+  margin-bottom: var(--spacing-xs);
+}
+
+.cv-download {
+  display: inline-block;
+  margin-top: var(--spacing-xs);
+  padding: 6px 14px;
+  background-color: var(--color-primary);
+  color: var(--color-text-on-primary);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cv-download:hover {
+  background-color: var(--color-primary-hover);
 }
 
 .subtitle {

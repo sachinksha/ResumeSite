@@ -1,5 +1,19 @@
 import * as XLSX from 'xlsx'
-import type { ResumeData } from '../types/resume'
+import type { Highlight, ResumeData } from '../types/resume'
+
+/** One highlight per line; its sub-points follow, each starting with "- " (what the parser reads back). */
+function formatHighlights(highlights: Highlight[]): string {
+  return highlights.flatMap(h => [h.text, ...h.points.map(p => `- ${p}`)]).join('\n')
+}
+
+/** The sheets for the profile-style CV: profile bullets, headline numbers, expertise and grouped skills. */
+function appendProfileSheets(wb: XLSX.WorkBook, data: Pick<ResumeData, 'profile' | 'keyMetrics' | 'expertise' | 'technicalSkills'>): void {
+  const add = (name: string, rows: string[][]) => XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rows), name)
+  add('Profile', [['Point'], ...data.profile.map(p => [p])])
+  add('Key Metrics', [['Value', 'Label'], ...data.keyMetrics.map(m => [m.value, m.label])])
+  add('Expertise', [['Area'], ...data.expertise.map(a => [a])])
+  add('Technical Skills', [['Group', 'Items'], ...data.technicalSkills.map(g => [g.group, g.items.join(', ')])])
+}
 
 export function exportTemplate(): void {
   const wb = XLSX.utils.book_new()
@@ -13,6 +27,10 @@ export function exportTemplate(): void {
     ['Date of Birth', ''],
     ['Age', ''],
     ['Designation', ''],
+    ['Headline', ''],
+    ['Nationality', ''],
+    ['Relocation', ''],
+    ['CV Document', ''],
     ['Highest Education', ''],
     ['Total Experience', ''],
     ['Notice Period', ''],
@@ -26,10 +44,11 @@ export function exportTemplate(): void {
     ['Marital Status', ''],
   ])
   XLSX.utils.book_append_sheet(wb, personalInfoSheet, 'Personal Info')
+  appendProfileSheets(wb, { profile: [], keyMetrics: [], expertise: [], technicalSkills: [] })
 
   const experienceSheet = XLSX.utils.aoa_to_sheet([
     ['Company', 'Designation', 'Tech Stack', 'Role', 'Location', 'About Company', 'Impact Summary', 'Highlights', 'From', 'To', 'Present'],
-    ['Example Corp', 'Senior Engineer', 'React, TypeScript', 'Led platform modernization and delivery', 'Remote', 'High-growth product company', 'Delivered a more reliable platform that improved the delivery experience for cross-functional teams.', 'Led migration to a modern stack; Improved release reliability by 35%; Reduced onboarding effort for new team members', 'Jan 2022', 'Present', 'Yes'],
+    ['Example Corp', 'Senior Engineer', 'React, TypeScript', 'Led platform modernization and delivery', 'Remote', 'High-growth product company', 'Delivered a more reliable platform that improved the delivery experience for cross-functional teams.', 'Led migration to a modern stack, resulting in:\n- 35% more reliable releases\n- Faster onboarding for new team members\nMentored 5 engineers', 'Jan 2022', 'Present', 'Yes'],
   ])
   XLSX.utils.book_append_sheet(wb, experienceSheet, 'Work Experience')
 
@@ -54,7 +73,7 @@ export function exportTemplate(): void {
   XLSX.utils.book_append_sheet(wb, achievementsSheet, 'Achievements')
 
   const projectsSheet = XLSX.utils.aoa_to_sheet([
-    ['Project', 'Description', 'Link'],
+    ['Project', 'Description', 'Link', 'Source', 'Stats'],
   ])
   XLSX.utils.book_append_sheet(wb, projectsSheet, 'Projects')
 
@@ -78,6 +97,10 @@ export function exportResumeToExcel(data: ResumeData): void {
     ['Date of Birth', data.personalInfo.dateOfBirth],
     ['Age', data.personalInfo.age?.toString() ?? ''],
     ['Designation', data.personalInfo.designation],
+    ['Headline', data.personalInfo.headline],
+    ['Nationality', data.personalInfo.nationality],
+    ['Relocation', data.personalInfo.relocation],
+    ['CV Document', data.personalInfo.cvDocument],
     ['Highest Education', data.personalInfo.highestEducation],
     ['Total Experience', data.personalInfo.totalExperience],
     ['Notice Period', data.personalInfo.noticePeriod],
@@ -92,6 +115,7 @@ export function exportResumeToExcel(data: ResumeData): void {
   ]
   const personalInfoSheet = XLSX.utils.aoa_to_sheet(personalInfoData)
   XLSX.utils.book_append_sheet(wb, personalInfoSheet, 'Personal Info')
+  appendProfileSheets(wb, data)
 
   const experienceData: string[][] = [
     ['Company', 'Designation', 'Tech Stack', 'Role', 'Location', 'About Company', 'Impact Summary', 'Highlights', 'From', 'To', 'Present'],
@@ -103,7 +127,7 @@ export function exportResumeToExcel(data: ResumeData): void {
       exp.location,
       exp.aboutCompany,
       exp.impactSummary,
-      exp.highlights.join('; '),
+      formatHighlights(exp.highlights),
       exp.from,
       exp.to,
       exp.isPresent ? 'Yes' : 'No',
@@ -141,8 +165,8 @@ export function exportResumeToExcel(data: ResumeData): void {
   XLSX.utils.book_append_sheet(wb, achievementsSheet, 'Achievements')
 
   const projectsData: string[][] = [
-    ['Project', 'Description', 'Link'],
-    ...data.sideProjects.map(p => [p.name, p.description, p.link ?? '']),
+    ['Project', 'Description', 'Link', 'Source', 'Stats'],
+    ...data.sideProjects.map(p => [p.name, p.description, p.link ?? '', p.source ?? '', p.statsApp ?? '']),
   ]
   const projectsSheet = XLSX.utils.aoa_to_sheet(projectsData)
   XLSX.utils.book_append_sheet(wb, projectsSheet, 'Projects')

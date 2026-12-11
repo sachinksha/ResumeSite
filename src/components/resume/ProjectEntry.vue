@@ -2,21 +2,30 @@
   <div class="project-entry">
     <span v-if="showTitle" class="project-name">{{ project.name }}</span>
     <p v-if="showDescription && project.description" class="project-desc">{{ project.description }}</p>
-    <a v-if="showLink && project.link" :href="project.link" target="_blank" rel="noopener noreferrer" class="project-link">
-      {{ project.link }}
-    </a>
+    <p v-if="stats" class="project-stats">{{ describeStats(stats) }}</p>
+    <div v-if="showLink && (project.link || project.source)" class="project-links">
+      <a v-if="project.link" :href="project.link" target="_blank" rel="noopener noreferrer" class="project-link">
+        {{ project.link }}
+      </a>
+      <a v-if="project.source && project.source !== project.link" :href="project.source" target="_blank" rel="noopener noreferrer" class="project-link">
+        Source
+      </a>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import type { Project } from '../../types/resume'
+import { describeStats, usePlayStats } from '../../composables/usePlayStats'
 
-defineProps<{
+const props = defineProps<{
   project: Project
   showTitle?: boolean
   showDescription?: boolean
   showLink?: boolean
 }>()
+
+const stats = usePlayStats(() => props.project.statsApp)
 </script>
 
 <style scoped>
@@ -41,8 +50,21 @@ defineProps<{
   margin-top: var(--spacing-xs);
 }
 
-.project-link {
+.project-stats {
+  font-size: var(--font-size-xs);
+  color: var(--color-success);
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
   margin-top: var(--spacing-xs);
+}
+
+.project-link {
   font-size: var(--font-size-sm);
   text-decoration: none;
 }

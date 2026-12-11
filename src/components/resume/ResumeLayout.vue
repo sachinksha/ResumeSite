@@ -2,11 +2,24 @@
   <div id="resume-content" class="resume-layout">
     <ResumeHeader :personalInfo="resume.personalInfo" />
 
-    <ResumeSection title="Introduction" :visible="!!resume.personalInfo.introduction">
-      <p class="introduction-text">{{ resume.personalInfo.introduction }}</p>
+    <ResumeSection :title="resume.profile.length ? 'Professional Profile' : 'Introduction'" :visible="resume.profile.length > 0 || !!resume.personalInfo.introduction">
+      <ProfileSummary
+        :points="resume.profile"
+        :introduction="resume.personalInfo.introduction"
+        :metrics="resume.keyMetrics"
+        :show-metrics="settings.fieldVisibility.keyMetrics"
+      />
     </ResumeSection>
 
-    <ResumeSection title="Work Experience" :visible="settings.fieldVisibility.workExperience && resume.workExperience.length > 0">
+    <ResumeSection title="Areas of Expertise" :visible="settings.fieldVisibility.expertise && resume.expertise.length > 0">
+      <TagList :items="resume.expertise" />
+    </ResumeSection>
+
+    <ResumeSection title="Technical Proficiencies" :visible="settings.fieldVisibility.technicalSkills && resume.technicalSkills.length > 0">
+      <SkillGroups :groups="resume.technicalSkills" />
+    </ResumeSection>
+
+    <ResumeSection title="Professional Experience" :visible="settings.fieldVisibility.workExperience && resume.workExperience.length > 0">
       <ExperienceCard v-for="(exp, index) in resume.workExperience" :key="index" :experience="exp" />
     </ResumeSection>
 
@@ -88,6 +101,9 @@ import type { ResumeData } from '../../types/resume'
 import { useSettingsStore } from '../../stores/settingsStore'
 import ResumeHeader from './ResumeHeader.vue'
 import ResumeSection from './ResumeSection.vue'
+import ProfileSummary from './ProfileSummary.vue'
+import TagList from './TagList.vue'
+import SkillGroups from './SkillGroups.vue'
 import ExperienceCard from './ExperienceCard.vue'
 import EducationEntry from './EducationEntry.vue'
 import SkillsList from './SkillsList.vue'
@@ -134,12 +150,6 @@ const hasPersonalDetails = computed(() => {
   background-color: var(--color-bg-card);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
-}
-
-.introduction-text {
-  font-size: var(--font-size-base);
-  color: var(--color-text-secondary);
-  line-height: 1.7;
 }
 
 .resume-footer {
