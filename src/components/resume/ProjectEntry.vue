@@ -1,10 +1,10 @@
 <template>
   <div class="project-entry">
-    <span v-if="showTitle" class="project-name">{{ project.name }}</span>
-    <p v-if="showDescription && project.description" class="project-desc">{{ project.description }}</p>
+    <span class="project-name">{{ project.name }}</span>
+    <p v-if="project.description" class="project-desc">{{ project.description }}</p>
     <p v-if="stats" class="project-stats">{{ describeStats(stats) }}</p>
-    <div v-if="showLink && (project.link || project.source)" class="project-links">
-      <a v-if="project.link" :href="project.link" target="_blank" rel="noopener noreferrer" class="project-link">
+    <div class="project-links">
+      <a :href="project.link" target="_blank" rel="noopener noreferrer" class="project-link">
         {{ project.link }}
       </a>
       <a v-if="project.source && project.source !== project.link" :href="project.source" target="_blank" rel="noopener noreferrer" class="project-link">
@@ -20,9 +20,6 @@ import { describeStats, usePlayStats } from '../../composables/usePlayStats'
 
 const props = defineProps<{
   project: Project
-  showTitle?: boolean
-  showDescription?: boolean
-  showLink?: boolean
 }>()
 
 const stats = usePlayStats(() => props.project.statsApp)

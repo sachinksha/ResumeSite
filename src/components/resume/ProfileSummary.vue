@@ -1,10 +1,9 @@
 <template>
   <div class="profile-summary">
-    <ul v-if="points.length" class="profile-points">
+    <ul class="profile-points">
       <li v-for="(point, index) in points" :key="index">{{ point }}</li>
     </ul>
-    <p v-else-if="introduction" class="introduction-text">{{ introduction }}</p>
-    <dl v-if="showMetrics && metrics.length" class="metrics" aria-label="Key results">
+    <dl v-if="metrics.length" class="metrics" aria-label="Key results">
       <div v-for="metric in metrics" :key="metric.label" class="metric">
         <dt class="metric-value">{{ metric.value }}</dt>
         <dd class="metric-label">{{ metric.label }}</dd>
@@ -18,9 +17,7 @@ import type { KeyMetric } from '../../types/resume'
 
 defineProps<{
   points: string[]
-  introduction: string
   metrics: KeyMetric[]
-  showMetrics: boolean
 }>()
 </script>
 
@@ -37,12 +34,6 @@ defineProps<{
   margin-bottom: var(--spacing-xs);
 }
 
-.introduction-text {
-  font-size: var(--font-size-base);
-  color: var(--color-text-secondary);
-  line-height: 1.7;
-  margin-bottom: var(--spacing-md);
-}
 
 .metrics {
   display: grid;

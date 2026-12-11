@@ -1,44 +1,34 @@
 <template>
   <div class="resume-header">
-    <div v-if="settings.fieldVisibility.photo && personalInfo.photo" class="photo">
-      <img :src="personalInfo.photo" :alt="`${personalInfo.firstName} ${personalInfo.lastName}`" />
+    <div v-if="person.photo" class="photo">
+      <img :src="person.photo" :alt="person.name" />
     </div>
     <div class="header-main">
-      <h1 class="name">{{ personalInfo.firstName }} {{ personalInfo.lastName }}</h1>
-      <p class="designation">{{ personalInfo.headline || personalInfo.designation }}</p>
+      <h1 class="name">{{ person.name }}</h1>
+      <p class="designation">{{ person.headline }}</p>
       <p v-if="metaLine" class="header-meta-line">{{ metaLine }}</p>
-      <p class="subtitle">
-        {{ personalInfo.highestEducation }}
-        <template v-if="personalInfo.totalExperience"> | {{ personalInfo.totalExperience }}</template>
-      </p>
-      <a v-if="personalInfo.cvDocument" :href="personalInfo.cvDocument" class="cv-download no-print" download>Download CV (PDF)</a>
+      <p class="subtitle">{{ [person.education, person.experience].filter(Boolean).join(' | ') }}</p>
+      <a v-if="person.cvDocument" :href="person.cvDocument" class="cv-download no-print" download>Download CV (PDF)</a>
     </div>
     <div class="header-contact">
-      <a v-if="personalInfo.email" :href="`mailto:${personalInfo.email}`" class="contact-link">{{ personalInfo.email }}</a>
-      <span v-if="personalInfo.phone" class="contact-item">{{ personalInfo.phone }}</span>
-      <a v-if="settings.fieldVisibility.linkedIn && personalInfo.linkedIn" :href="personalInfo.linkedIn" target="_blank" rel="noopener noreferrer" class="contact-link">{{ personalInfo.linkedIn }}</a>
-      <a v-if="settings.fieldVisibility.github && personalInfo.github" :href="personalInfo.github" target="_blank" rel="noopener noreferrer" class="contact-link">{{ personalInfo.github }}</a>
+      <a :href="`mailto:${person.contact.email}`" class="contact-link">{{ person.contact.email }}</a>
+      <span class="contact-item">{{ person.contact.phone }}</span>
+      <a :href="person.contact.linkedIn" target="_blank" rel="noopener noreferrer" class="contact-link">{{ person.contact.linkedIn }}</a>
+      <a :href="person.contact.github" target="_blank" rel="noopener noreferrer" class="contact-link">{{ person.contact.github }}</a>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { PersonalInfo } from '../../types/resume'
-import { useSettingsStore } from '../../stores/settingsStore'
+import type { Person } from '../../types/resume'
 
 const props = defineProps<{
-  personalInfo: PersonalInfo
+  person: Person
 }>()
 
-const settings = useSettingsStore()
-
-/** "Mysuru, India | Indian National | Open to Relocate to …", from whichever parts are set. */
-const metaLine = computed(() => {
-  const p = props.personalInfo
-  const place = settings.fieldVisibility.address ? p.addressSummary || p.address : ''
-  return [place, p.nationality, p.relocation].filter(Boolean).join(' | ')
-})
+/** "Mysuru, India | Indian National | Open to Relocate to …" */
+const metaLine = computed(() => [props.person.location, props.person.nationality, props.person.relocation].filter(Boolean).join(' | '))
 </script>
 
 <style scoped>
@@ -113,16 +103,7 @@ const metaLine = computed(() => {
   margin-bottom: var(--spacing-sm);
 }
 
-.header-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing-xs) var(--spacing-md);
-}
 
-.meta-item {
-  font-size: var(--font-size-xs);
-  color: var(--color-text-muted);
-}
 
 .header-contact {
   display: flex;
@@ -152,10 +133,6 @@ const metaLine = computed(() => {
     flex-direction: column;
     align-items: center;
     text-align: center;
-  }
-
-  .header-meta {
-    justify-content: center;
   }
 
   .header-contact {

@@ -2,7 +2,7 @@
   <div class="education-entry">
     <div class="edu-row">
       <span class="degree">{{ education.degree }}</span>
-      <span class="passed">{{ education.passed }}</span>
+      <span class="passed">{{ education.year }}</span>
     </div>
     <p class="college">{{ education.college }}<template v-if="education.location">, {{ education.location }}</template></p>
   </div>

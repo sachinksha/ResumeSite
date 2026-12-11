@@ -1,18 +1,14 @@
 <template>
-  <button
-    class="theme-toggle"
-    :aria-label="`Switch to ${settings.theme === 'light' ? 'dark' : 'light'} theme`"
-    @click="settings.toggleTheme()"
-  >
-    <span v-if="settings.theme === 'light'" aria-hidden="true">&#9790;</span>
+  <button class="theme-toggle" :aria-label="`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`" @click="toggle">
+    <span v-if="theme === 'light'" aria-hidden="true">&#9790;</span>
     <span v-else aria-hidden="true">&#9728;</span>
   </button>
 </template>
 
 <script setup lang="ts">
-import { useSettingsStore } from '../../stores/settingsStore'
+import { useTheme } from '../../composables/useTheme'
 
-const settings = useSettingsStore()
+const { theme, toggle } = useTheme()
 </script>
 
 <style scoped>

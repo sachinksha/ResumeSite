@@ -2,37 +2,34 @@
   <div class="experience-card">
     <div class="card-header">
       <div class="card-title-row">
-        <h3 class="company">{{ experience.company }}</h3>
-        <span class="duration">{{ experience.from }} – {{ experience.isPresent ? 'Present' : experience.to }}</span>
+        <h3 class="company">{{ job.company }}</h3>
+        <span class="duration">{{ job.from }} – {{ job.to }}</span>
       </div>
-      <p class="designation">{{ experience.designation }}</p>
-      <p v-if="experience.location" class="location">{{ experience.location }}</p>
+      <p class="designation">{{ job.title }}</p>
+      <p v-if="job.location" class="location">{{ job.location }}</p>
     </div>
     <div class="card-body">
-      <p v-if="experience.aboutCompany" class="about-company">{{ experience.aboutCompany }}</p>
-      <p v-if="experience.role" class="role">{{ experience.role }}</p>
-      <p v-if="experience.impactSummary" class="impact-summary">{{ experience.impactSummary }}</p>
-      <ul v-if="experience.highlights?.length" class="highlights-list">
-        <li v-for="(highlight, index) in experience.highlights" :key="index" class="highlight-item">
+      <ul v-if="job.highlights.length" class="highlights-list">
+        <li v-for="highlight in job.highlights" :key="highlight.text" class="highlight-item">
           {{ highlight.text }}
-          <ul v-if="highlight.points.length" class="highlight-points">
+          <ul v-if="highlight.points?.length" class="highlight-points">
             <li v-for="point in highlight.points" :key="point">{{ point }}</li>
           </ul>
         </li>
       </ul>
-      <div v-if="experience.techStack.length > 0" class="tech-stack">
+      <div v-if="job.techStack.length" class="tech-stack">
         <span class="tech-label">Tech Stack:</span>
-        <span v-for="tech in experience.techStack" :key="tech" class="tech-badge">{{ tech }}</span>
+        <span v-for="tech in job.techStack" :key="tech" class="tech-badge">{{ tech }}</span>
       </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import type { WorkExperience } from '../../types/resume'
+import type { Job } from '../../types/resume'
 
 defineProps<{
-  experience: WorkExperience
+  job: Job
 }>()
 </script>
 
@@ -91,19 +88,8 @@ defineProps<{
   line-height: 1.6;
 }
 
-.about-company {
-  margin-bottom: var(--spacing-sm);
-}
 
-.role {
-  margin-bottom: var(--spacing-sm);
-}
 
-.impact-summary {
-  margin-bottom: var(--spacing-sm);
-  color: var(--color-text);
-  font-weight: 500;
-}
 
 .highlights-list {
   margin: 0 0 var(--spacing-sm) 1.1rem;

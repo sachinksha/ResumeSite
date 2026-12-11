@@ -1,15 +1,7 @@
 <template>
   <header class="app-header no-print">
     <div class="header-inner">
-      <router-link to="/" class="logo">ResumeSite</router-link>
-      <nav class="nav-links">
-        <router-link to="/" class="nav-link" active-class="nav-link--active" exact-active-class="nav-link--active">
-          My CV
-        </router-link>
-        <router-link to="/settings" class="nav-link" active-class="nav-link--active">
-          Settings
-        </router-link>
-      </nav>
+      <a href="/" class="logo">{{ name }}</a>
       <ThemeToggle />
     </div>
   </header>
@@ -17,6 +9,10 @@
 
 <script setup lang="ts">
 import ThemeToggle from './ThemeToggle.vue'
+
+defineProps<{
+  name: string
+}>()
 </script>
 
 <style scoped>
@@ -36,6 +32,7 @@ import ThemeToggle from './ThemeToggle.vue'
   height: 3.5rem;
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: var(--spacing-lg);
 }
 
@@ -50,29 +47,7 @@ import ThemeToggle from './ThemeToggle.vue'
   text-decoration: none;
 }
 
-.nav-links {
-  display: flex;
-  gap: var(--spacing-sm);
-  flex: 1;
-}
 
-.nav-link {
-  padding: var(--spacing-xs) var(--spacing-sm);
-  border-radius: var(--radius-sm);
-  font-size: var(--font-size-sm);
-  font-weight: 500;
-  color: var(--color-text-secondary);
-  text-decoration: none;
-  transition: color 0.15s, background-color 0.15s;
-}
 
-.nav-link:hover {
-  color: var(--color-text);
-  background-color: var(--color-bg-secondary);
-  text-decoration: none;
-}
 
-.nav-link--active {
-  color: var(--color-primary);
-}
 </style>
