@@ -178,7 +178,7 @@ export const resume: Resume = {
     {
       name: "Spicy Rummy (Game)",
       description: "13-card Indian rummy in the browser, against bots (easy to hard) or friends online. A pure, event-sourced TypeScript rules engine shared by the React app and a Node WebSocket server on Fly.io, with privacy-first analytics.",
-      link: "https://spicy-rummy.fly.dev",
+      link: "https://rummy.sachinkiranshah.com",
       source: "https://github.com/sachinksha/spicy-rummy",
       statsApp: "spicy-rummy",
     },
