@@ -191,7 +191,7 @@ export const resume: Resume = {
     {
       name: "Star Hop (Game)",
       description: "A browser marble race game for 2 to 6 players, built with React, TypeScript, Vite and Zustand. Bring your four marbles out of base, race them round the board, take shortcuts across the stars and through the centre, bump opponents back to base, and get all four home first.",
-      link: "https://star-hop-game.vercel.app/",
+      link: "https://starhop.sachinkiranshah.com/",
       statsApp: "star-hop",
     },
     {
