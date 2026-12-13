@@ -185,15 +185,13 @@ export const resume: Resume = {
     {
       name: "Ludo (Game)",
       description: "A browser Ludo game built with React, TypeScript, Vite and Zustand. Play on one device against bots and friends, or online with an invite link.",
-      link: "https://ludo-game-flame.vercel.app/",
-      source: "https://github.com/sachinksha/ludo-game",
+      link: "https://ludo.sachinkiranshah.com/",
       statsApp: "ludo",
     },
     {
       name: "Star Hop (Game)",
       description: "A browser marble race game for 2 to 6 players, built with React, TypeScript, Vite and Zustand. Bring your four marbles out of base, race them round the board, take shortcuts across the stars and through the centre, bump opponents back to base, and get all four home first.",
       link: "https://star-hop-game.vercel.app/",
-      source: "https://github.com/sachinksha/star-hop",
       statsApp: "star-hop",
     },
     {
