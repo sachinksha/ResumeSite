@@ -2,9 +2,20 @@
 
 export interface Contact {
   email: string
-  phone: string
   linkedIn: string
   github: string
+}
+
+export interface JobSearch {
+  open: boolean
+  /** The badge, e.g. "Open to new roles". */
+  status: string
+  /** Shown after the status, e.g. "Available now". */
+  availability: string
+  /** One line on what you're looking for. */
+  pitch: string
+  /** Subject line for the "Get in touch" email. */
+  emailSubject: string
 }
 
 export interface Person {
@@ -23,6 +34,8 @@ export interface Person {
   /** The ready-made CV to download, a path under public/. */
   cvDocument: string
   contact: Contact
+  /** The "looking for work" banner. Set open to false to hide it everywhere. */
+  jobSearch: JobSearch
 }
 
 /** A headline number, e.g. { value: "9.8M+", label: "EMI cardholders enabled at checkout" }. */

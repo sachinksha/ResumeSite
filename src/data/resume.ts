@@ -16,9 +16,16 @@ export const resume: Resume = {
     cvDocument: "/Sachin_Kiran_Shah_CV.pdf",
     contact: {
       email: "sachinksha@gmail.com",
-      phone: "+91 98674 73526",
       linkedIn: "https://www.linkedin.com/in/sachinkiranshah/",
       github: "https://github.com/sachinksha",
+    },
+    // The phone number is only in the PDF: pages like this get scraped for numbers.
+    jobSearch: {
+      open: true,
+      status: "Open to new roles",
+      availability: "Available now",
+      pitch: "Looking for Frontend Lead or Principal Frontend Engineer roles in payments and checkout, relocating to the UAE.",
+      emailSubject: "Opportunity for Sachin Kiran Shah",
     },
   },
   profile: [
