@@ -26,4 +26,4 @@ npm run build    # type-check (vue-tsc) and build to dist/
 
 ## License
 
-See [LICENSE](LICENSE).
+All rights reserved: you may read the source here, but not copy or republish the site. Versions up to and including commit `ce2c60e` were released under the GPL v3. See [LICENSE](LICENSE).
