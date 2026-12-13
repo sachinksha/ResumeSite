@@ -27,3 +27,5 @@ npm run build    # type-check (vue-tsc) and build to dist/
 ## License
 
 All rights reserved: you may read the source here, but not copy or republish the site. Versions up to and including commit `ce2c60e` were released under the GPL v3. See [LICENSE](LICENSE).
+
+The Ubuntu Sans font is © Canonical Ltd and is used under the [Ubuntu Font Licence 1.0](https://ubuntu.com/legal/font-licence), bundled from `@fontsource-variable/ubuntu-sans`.
