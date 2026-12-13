@@ -15,7 +15,7 @@ export const resume: Resume = {
     experience: "16+ years",
     cvDocument: "/Sachin_Kiran_Shah_CV.pdf",
     contact: {
-      email: "sachinksha@gmail.com",
+      email: "sachinkiranshah@gmail.com",
       linkedIn: "https://www.linkedin.com/in/sachinkiranshah/",
       github: "https://github.com/sachinksha",
     },
