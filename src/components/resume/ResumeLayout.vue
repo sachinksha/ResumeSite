@@ -15,7 +15,15 @@
     </ResumeSection>
 
     <ResumeSection title="Professional Experience" :visible="resume.experience.length > 0">
-      <ExperienceCard v-for="job in resume.experience" :key="job.company" :job="job" />
+      <ol class="timeline">
+        <li v-for="job in resume.experience" :key="job.company" class="timeline-item">
+          <ExperienceCard :job="job" />
+        </li>
+      </ol>
+    </ResumeSection>
+
+    <ResumeSection title="Side Projects" :visible="resume.projects.length > 0" href="/projects/" link-text="All projects">
+      <SideProjects :projects="resume.projects" />
     </ResumeSection>
 
     <ResumeSection title="Education" :visible="resume.education.length > 0">
@@ -26,10 +34,6 @@
       <div class="languages-list">
         <LanguageEntry v-for="lang in resume.languages" :key="lang.name" :language="lang" />
       </div>
-    </ResumeSection>
-
-    <ResumeSection title="Side Projects" :visible="resume.projects.length > 0">
-      <ProjectEntry v-for="project in resume.projects" :key="project.name" :project="project" />
     </ResumeSection>
 
     <ResumeSection title="Other Interests" :visible="resume.interests.length > 0">
@@ -64,7 +68,7 @@ import SkillGroups from './SkillGroups.vue'
 import ExperienceCard from './ExperienceCard.vue'
 import EducationEntry from './EducationEntry.vue'
 import LanguageEntry from './LanguageEntry.vue'
-import ProjectEntry from './ProjectEntry.vue'
+import SideProjects from './SideProjects.vue'
 import InterestEntry from './InterestEntry.vue'
 
 const props = defineProps<{
@@ -100,8 +104,46 @@ const lastUpdated = computed(() =>
 
 .languages-list,
 .interests-list {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  gap: var(--spacing-sm);
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+}
+
+.interests-list {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
+/* Experience as a timeline: a rail down the left with a dot per job. */
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 var(--spacing-lg);
+  border-left: 2px solid var(--color-primary-light);
+}
+
+.timeline-item {
+  position: relative;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--spacing-lg) - 7px);
+  top: 18px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-bg-card);
+  border: 2px solid var(--color-primary);
+}
+
+.timeline-item:first-child::before {
+  background: var(--color-primary);
+}
+
+@media (max-width: 600px) {
+  .timeline { padding-left: var(--spacing-md); }
+  .timeline-item::before { left: calc(-1 * var(--spacing-md) - 7px); }
 }
 
 

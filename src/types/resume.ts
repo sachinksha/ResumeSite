@@ -90,6 +90,8 @@ export interface Project {
   statsApp?: string
   /** The id of its page at /projects/<id> (src/data/projects.ts), when it has one. */
   page?: string
+  /** A website built for a client, listed apart from my own projects. */
+  client?: boolean
 }
 
 export interface Interest {

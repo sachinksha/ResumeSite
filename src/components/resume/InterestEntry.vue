@@ -1,7 +1,7 @@
 <template>
-  <div class="interest-entry">
+  <div class="interest-entry" :class="{ plain: !interest.description }">
     <span class="interest-name">{{ interest.name }}</span>
-    <span v-if="interest.description" class="interest-desc"> - {{ interest.description }}</span>
+    <span v-if="interest.description" class="interest-desc">{{ interest.description }}</span>
   </div>
 </template>
 
@@ -15,23 +15,22 @@ defineProps<{
 
 <style scoped>
 .interest-entry {
-  padding: var(--spacing-xs) 0;
-  border-bottom: 1px solid var(--color-border-light);
-}
-
-.interest-entry:last-child {
-  border-bottom: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-secondary);
+  border-top: 3px solid var(--color-primary-light);
 }
 
 .interest-name {
-  font-weight: 500;
-  font-size: var(--font-size-base);
+  font-weight: 600;
   color: var(--color-text);
 }
 
 .interest-desc {
   font-size: var(--font-size-sm);
   color: var(--color-text-secondary);
-  margin-top: var(--spacing-xs);
 }
 </style>

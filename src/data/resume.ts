@@ -244,26 +244,31 @@ export const resume: Resume = {
       name: "Physiotherapy clinic's website",
       description: "Physiotherapist Dr Abhishek Bangera's Sai Physiotherapy clinic’s website",
       link: "https://drbangera.com",
+      client: true,
     },
     {
       name: "Ashtanga Yoga Guru’s website",
       description: "Yoga master Gururaja Anemajal’s website",
       link: "https://www.ashtangayogakendra.com/",
+      client: true,
     },
     {
       name: "Ashtanga Yoga Teacher’s website",
       description: "Ashtanga Yoga teacher - Sejal Gupta’s website",
       link: "https://sejalyoga.com/",
+      client: true,
     },
     {
       name: "Artist's website",
       description: "Multi talented artist plus doctor - Dr Shailaja Prashanth's art work website",
       link: "https://drspaintbrush.com",
+      client: true,
     },
     {
       name: "Ashtanga Yoga Master's website",
       description: "Yoga Guru Sharath Jois’s website – featuring registration and list of authorised teachers all over the world",
       link: "https://sharathyogacentre.com",
+      client: true,
     },
   ],
   interests: [
