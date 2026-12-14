@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs'
 import { defineConfig, type Plugin } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import { projects } from './src/data/projects.ts'
@@ -20,6 +21,9 @@ function withMeta(html: string, page: { title: string; description: string; path
   set(/(<meta property="og:type" content=")[^"]*"/, 'website')
   if (page.image) {
     set(/(<meta property="og:image" content=")[^"]*"/, `${SITE}${page.image}`)
+    set(/(<meta property="og:image:width" content=")[^"]*"/, '1200')
+    set(/(<meta property="og:image:height" content=")[^"]*"/, '630')
+    set(/(<meta property="og:image:alt" content=")[^"]*"/, `Screenshot of ${page.title.split(' | ')[0]}`)
     set(/(<meta name="twitter:card" content=")[^"]*"/, 'summary_large_image')
   }
   return html
@@ -40,10 +44,13 @@ function projectPages(): Plugin {
       if (!index || index.type !== 'asset') throw new Error('project pages: no index.html in the build')
       const html = String(index.source)
       const emit = (fileName: string, source: string) => this.emitFile({ type: 'asset', fileName, source })
-      emit('projects/index.html', withMeta(html, { title: 'Projects | Sachin Kiran Shah', description: 'Games and tools designed and built by Sachin Kiran Shah, with screenshots and how each is made.', path: '/projects' }))
+      emit('projects/index.html', withMeta(html, { title: 'Projects | Sachin Kiran Shah', description: 'Games and tools designed and built by Sachin Kiran Shah, with screenshots and how each is made.', path: '/projects/' }))
       for (const p of projects) {
-        const image = p.screenshots.find((s) => !s.phone)?.src
-        emit(`projects/${p.id}/index.html`, withMeta(html, { title: `${p.name} | Sachin Kiran Shah`, description: p.tagline, path: `/projects/${p.id}`, image }))
+        // Link previews need a small JPEG or PNG (WhatsApp skips WebP and big files):
+        // public/projects/<id>/preview.jpg, 1200×630, cut from the first desktop screenshot.
+        const image = `/projects/${p.id}/preview.jpg`
+        if (!existsSync(`public${image}`)) throw new Error(`project pages: missing public${image}`)
+        emit(`projects/${p.id}/index.html`, withMeta(html, { title: `${p.name} | Sachin Kiran Shah`, description: p.tagline, path: `/projects/${p.id}/`, image }))
       }
     },
   }

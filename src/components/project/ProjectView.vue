@@ -1,6 +1,6 @@
 <template>
   <article class="project">
-    <nav class="crumbs no-print"><a href="/">CV</a> / <a href="/projects">Projects</a> / {{ project.name }}</nav>
+    <nav class="crumbs no-print"><a href="/">CV</a> / <a href="/projects/">Projects</a> / {{ project.name }}</nav>
 
     <header class="project-head">
       <h1>{{ project.name }}</h1>
@@ -41,7 +41,7 @@
 
     <footer class="credit">
       <p>{{ project.licence ? `${project.role} ${project.licence}.` : project.role }}</p>
-      <p><a href="/">Sachin Kiran Shah</a>: frontend engineering lead. <a href="/projects">More projects</a></p>
+      <p><a href="/">Sachin Kiran Shah</a>: frontend engineering lead. <a href="/projects/">More projects</a></p>
     </footer>
   </article>
 </template>

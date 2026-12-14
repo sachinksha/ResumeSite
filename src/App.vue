@@ -6,7 +6,7 @@
       <ProjectList v-else-if="route.kind === 'projects'" />
       <div v-else-if="route.kind === 'missing'" class="missing">
         <h1>Page not found</h1>
-        <p>There's no project at this address. <a href="/projects">See all projects</a> or <a href="/">go to the CV</a>.</p>
+        <p>There's no project at this address. <a href="/projects/">See all projects</a> or <a href="/">go to the CV</a>.</p>
       </div>
       <ResumeLayout v-else :resume="resume" />
     </main>

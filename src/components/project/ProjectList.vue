@@ -5,7 +5,7 @@
     <p class="intro">Things I've designed and built outside work. Each page has screenshots, what it does and how it's made.</p>
     <ul class="cards">
       <li v-for="p in projects" :key="p.id">
-        <a :href="`/projects/${p.id}`" class="card">
+        <a :href="`/projects/${p.id}/`" class="card">
           <img v-if="cover(p)" :src="cover(p)" alt="" loading="lazy" decoding="async" />
           <span class="name">{{ p.name }}</span>
           <span class="tagline">{{ p.tagline }}</span>

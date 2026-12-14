@@ -1,22 +1,24 @@
 # Sachin Kiran Shah: CV site
 
-My CV as a web page: **[resume-sachin-kiran-shah.vercel.app](https://resume-sachin-kiran-shah.vercel.app/)**. It has a button to download the CV as a PDF, and live play numbers for my games.
+My CV as a web page: **[sachinkiranshah.com](https://sachinkiranshah.com/)**. It has a button to download the CV as a PDF, and live play numbers for my games.
 
 ## Update the CV
 
 1. Edit [`src/data/resume.ts`](src/data/resume.ts). It holds every word on the page, typed by [`src/types/resume.ts`](src/types/resume.ts), so a missing or misspelt field fails the build.
 2. When the Word CV changes, export it to PDF and replace `public/Sachin_Kiran_Shah_CV.pdf`.
-3. Push to `main`. Vercel deploys it.
+3. Push to `main`. Cloudflare Pages builds and deploys it.
 
 ## Project pages
 
-Each project with screenshots has a page at `/projects/<id>`, and `/projects` lists them all.
+Each project with screenshots has a page at `/projects/<id>/`, and `/projects/` lists them all. Link with the trailing slash: Cloudflare Pages redirects to it.
 
 1. Add an entry to [`src/data/projects.ts`](src/data/projects.ts) (typed by [`src/types/project.ts`](src/types/project.ts)): tagline, summary, features, how it's built, tech, links.
 2. Put its screenshots in `public/projects/<id>/` as WebP (about 1280 px wide for desktop shots, 780 px for phone shots).
-3. Link it from the CV with `page: "<id>"` on its entry in `src/data/resume.ts`.
+3. Add `public/projects/<id>/preview.jpg`, 1200×630, for link previews; the build fails without it. WhatsApp skips WebP and large images, so keep it a JPEG well under 300 KB:
+   `magick public/projects/<id>/<first-shot>.webp -resize 1200x -gravity north -crop 1200x630+0+0 +repage -strip -quality 80 public/projects/<id>/preview.jpg`
+4. Link it from the CV with `page: "<id>"` on its entry in `src/data/resume.ts`.
 
-The app picks the page from the address (`src/route.ts`). At build time `vite.config.ts` also writes `projects/<id>/index.html` with the page's own title and link preview, so a shared link shows the project rather than the CV.
+The app picks the page from the address (`src/route.ts`). At build time `vite.config.ts` also writes `projects/<id>/index.html` with the page's own title and link preview, so a shared link shows the project rather than the CV. The CV's own preview uses `public/og-photo.jpg` (600×600, about 60 KB), not the full-size photo.
 
 ## Develop
 
