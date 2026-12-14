@@ -140,7 +140,7 @@ export const projects: ProjectPage[] = [
     ],
     links: { live: 'https://bitebook.sachinkiranshah.com/', source: 'https://github.com/sachinksha/bitebook' },
     role: 'Designed and built by me.',
-    licence: 'Open source (MIT)',
+    licence: 'Open source (GPL-3.0)',
   },
   {
     id: 'foliopulse',
@@ -207,6 +207,7 @@ export const projects: ProjectPage[] = [
     ],
     links: { live: 'https://equity-trade-estimator.sachinkiranshah.com/', source: 'https://github.com/sachinksha/equity-trade-estimator' },
     role: 'Designed and built by me.',
+    licence: 'Open source (GPL-3.0)',
   },
   {
     id: 'slotted-angle-racks',
