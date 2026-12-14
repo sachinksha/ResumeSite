@@ -214,6 +214,7 @@ export const resume: Resume = {
       description: "FolioPulse is a real-time portfolio tracking and visual risk management dashboard designed for Indian stock market traders and investors (NSE/BSE)",
       link: "https://foliopulse.streamlit.app/",
       source: "https://github.com/sachinksha/foliopulse",
+      page: "foliopulse",
     },
     {
       name: "Equity Trade Estimator",
@@ -224,6 +225,7 @@ export const resume: Resume = {
       name: "BiteBook",
       description: "Daily food logging website with Google auth and firebase data store integration",
       link: "https://bitebook.sachinkiranshah.com/",
+      page: "bitebook",
     },
     {
       name: "Slotted angle Rack Visualizer",
