@@ -135,10 +135,6 @@ const metaLine = computed(() => [props.person.location, props.person.nationality
   text-decoration: none;
 }
 
-[data-theme='dark'] .get-in-touch {
-  color: #202124;
-}
-
 .get-in-touch:hover {
   filter: brightness(1.1);
 }

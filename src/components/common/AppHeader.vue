@@ -2,14 +2,11 @@
   <header class="app-header no-print">
     <div class="header-inner">
       <a href="/" class="logo">{{ name }}</a>
-      <ThemeToggle />
     </div>
   </header>
 </template>
 
 <script setup lang="ts">
-import ThemeToggle from './ThemeToggle.vue'
-
 defineProps<{
   name: string
 }>()

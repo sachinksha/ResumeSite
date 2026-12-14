@@ -32,7 +32,7 @@ npm run build    # type-check (vue-tsc) and build to dist/
 
 - **Vue 3 + TypeScript + Vite**, one page, no router or store. `App.vue` renders `ResumeLayout` with the data file.
 - **Components** in `src/components/resume/`, one per kind of entry (experience, project, skill groups, metrics).
-- **Themes:** light and dark via CSS custom properties in `src/assets/styles/theme.css`. The toggle remembers the choice and starts from the system setting.
+- **Theme:** light only (decided 2026-12-14: a CV reads as a document, and the screenshots are light), via CSS custom properties in `src/assets/styles/theme.css`.
 - **Print:** `print.css` hides the header and keeps sections together, so printing the page also works.
 - **Live play numbers:** projects with a `statsApp` id show games played and countries from [game-telemetry](https://github.com/sachinksha/game-telemetry), cached for hours and hidden until there are games.
 
