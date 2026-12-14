@@ -216,19 +216,19 @@ export const resume: Resume = {
       source: "https://github.com/sachinksha/foliopulse",
     },
     {
-      name: "Trade Estimator",
+      name: "Equity Trade Estimator",
       description: "A sleek, purely client-side web application built to simulate equity trades and estimate expenses, net profit, and stop-loss margins for the Indian stock market.",
-      link: "https://trade-estimator-equity.vercel.app/",
+      link: "https://equity-trade-estimator.sachinkiranshah.com/",
     },
     {
       name: "BiteBook",
       description: "Daily food logging website with Google auth and firebase data store integration",
-      link: "https://bitebook-six.vercel.app/",
+      link: "https://bitebook.sachinkiranshah.com/",
     },
     {
       name: "Slotted angle Rack Visualizer",
       description: "App to design slotted angle racks and get precise measurements for assembly",
-      link: "https://slotted-angle-rack-visualizer.vercel.app/",
+      link: "https://slotted-angle-racks.sachinkiranshah.com/",
     },
     {
       name: "ResumeSite",
