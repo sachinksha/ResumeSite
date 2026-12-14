@@ -220,6 +220,7 @@ export const resume: Resume = {
       name: "Equity Trade Estimator",
       description: "A sleek, purely client-side web application built to simulate equity trades and estimate expenses, net profit, and stop-loss margins for the Indian stock market.",
       link: "https://equity-trade-estimator.sachinkiranshah.com/",
+      page: "equity-trade-estimator",
     },
     {
       name: "BiteBook",
@@ -231,6 +232,7 @@ export const resume: Resume = {
       name: "Slotted angle Rack Visualizer",
       description: "App to design slotted angle racks and get precise measurements for assembly",
       link: "https://slotted-angle-racks.sachinkiranshah.com/",
+      page: "slotted-angle-racks",
     },
     {
       name: "ResumeSite",

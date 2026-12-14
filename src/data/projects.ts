@@ -175,6 +175,73 @@ export const projects: ProjectPage[] = [
     role: 'Designed and built by me, for my own use.',
     licence: 'Open source (GPL-3.0)',
   },
+  {
+    id: 'equity-trade-estimator',
+    name: 'Equity Trade Estimator',
+    kind: 'tool',
+    tagline: 'Plan an Indian equity trade: net profit, stop-loss and break-even after every charge.',
+    summary: [
+      'Enter a stock, buy price and quantity, then set a target and a stop-loss by price, by rupees or by net percentage. The estimator works out the other two and shows the gross amount, every charge and tax, and the net result, for delivery or intraday trades.',
+      'It runs entirely in the browser: nothing is sent anywhere. It is for educational purposes only and is not investment advice; I am not a SEBI-registered adviser, and charges are estimates that can differ from a broker\'s contract note.',
+    ],
+    features: [
+      'Two-way inputs: change the target price, the desired net profit or the net return %, and the others follow. The same for the stop-loss.',
+      'Quick buttons for common net returns (+2% to +15%) and losses (-1% to -5%), and sliders for anything in between.',
+      'Break-even price, and quantity suggested from an investment budget.',
+      'Charges for delivery and intraday: brokerage, STT, exchange fees, SEBI fees, stamp duty, GST and DP charges.',
+      'A queue of the last 10 estimates to compare, each one reloadable.',
+      'Light and dark themes, and a layout that works on phones.',
+    ],
+    engineering: [
+      'Vue 3 with the Composition API and TypeScript; the maths lives in plain functions and composables, separate from the components.',
+      'Charges are worked out per leg, buy and sell separately, with rounding done the way a contract note does it, and kept in step with a verified spreadsheet and with FolioPulse.',
+      'Reverse calculations solve for the price that gives a wanted net profit or loss after charges.',
+      'Written test-first with Vitest; developer documentation generated with TypeDoc and published on GitHub Pages.',
+      'Hosted on Cloudflare Pages as a static site.',
+    ],
+    tech: ['TypeScript', 'Vue 3', 'Vite', 'Vitest', 'TypeDoc', 'Cloudflare Pages'],
+    screenshots: [
+      { src: '/projects/equity-trade-estimator/estimate.webp', alt: 'A delivery trade of 40 INFY at 1,520 rupees with a 10% net target and a stop-loss, showing gross profit, charges and net profit, and two saved estimates beside it', caption: 'An estimate with a target and stop-loss, and two earlier estimates saved for comparison. Sample numbers.' },
+      { src: '/projects/equity-trade-estimator/estimate-phone.webp', alt: 'The estimator board on a phone, showing the target price and net profit', caption: 'On a phone.', phone: true },
+      { src: '/projects/equity-trade-estimator/dark.webp', alt: 'The same estimate in the dark theme', caption: 'The dark theme.' },
+    ],
+    links: { live: 'https://equity-trade-estimator.sachinkiranshah.com/', source: 'https://github.com/sachinksha/equity-trade-estimator' },
+    role: 'Designed and built by me.',
+  },
+  {
+    id: 'slotted-angle-racks',
+    name: 'Slotted Angle Rack Visualizer',
+    kind: 'tool',
+    tagline: 'Design a slotted angle rack and get the measurements to assemble it.',
+    summary: [
+      'Set the height, width and depth of a slotted angle rack and the number of shelves, then drag the shelves into place. The drawing shows the rack in 3D with every measurement marked: the height of each shelf from the floor and the gap between shelves.',
+      'It is meant for sales and rack-configuration work, and is also a learning project for Vue: the README walks through the Vue concepts it uses.',
+    ],
+    features: [
+      'A 3D (isometric) drawing of the rack with its four pillars and all its dimensions labelled.',
+      'Drag shelves on the drawing, with mouse or touch, or type exact positions; they snap to the slot spacing.',
+      'Shelves space themselves evenly when you change their number; positions you set by hand are kept.',
+      'Inches, feet or centimetres, a view rotation, and the shelf thickness and slot step size as settings.',
+      'Export the design as JSON (and import it again), as a PNG picture, or print it as a PDF.',
+      'Works on phones, tablets and desktops.',
+    ],
+    engineering: [
+      'Vue 3 and TypeScript, with the rack\'s state in a Pinia store.',
+      'Drawn on an HTML canvas with my own isometric projection, rendered at the screen\'s pixel density so it stays sharp on phones.',
+      'Dragging uses point-in-polygon hit-testing on the projected shelves, with snapping to valid slots.',
+      'Imported designs are validated, and shelf positions are clamped and snapped to the current slot spacing.',
+      'Styled with Tailwind CSS; hosted on Cloudflare Pages as a static site.',
+    ],
+    tech: ['TypeScript', 'Vue 3', 'Pinia', 'Canvas', 'Tailwind CSS', 'Vite', 'Cloudflare Pages'],
+    screenshots: [
+      { src: '/projects/slotted-angle-racks/rack.webp', alt: 'A 72 by 36 by 18 inch rack with three shelves drawn in 3D with its measurements, and the settings panel beside it', caption: 'The default rack: three shelves, with heights and gaps marked.' },
+      { src: '/projects/slotted-angle-racks/rack-phone.webp', alt: 'The rack drawing and settings on a phone', caption: 'On a phone.', phone: true },
+      { src: '/projects/slotted-angle-racks/five-shelves.webp', alt: 'A taller, wider rack of 84 by 48 inches with five evenly spaced shelves, turned 30 degrees', caption: 'A taller, wider rack with five shelves spaced evenly, turned to a 30° view.' },
+    ],
+    links: { live: 'https://slotted-angle-racks.sachinkiranshah.com/', source: 'https://github.com/sachinksha/SlottedAngleRackVisualizer' },
+    role: 'Designed and built by me.',
+    licence: 'Open source (GPL-3.0)',
+  },
 ]
 
 export const projectById = (id: string): ProjectPage | undefined => projects.find((p) => p.id === id)
