@@ -237,8 +237,8 @@ export const resume: Resume = {
       source: "https://github.com/sachinksha/ResumeSite",
     },
     {
-      name: "Physiotheraphy clinic's website",
-      description: "Physiotherapist Dr Abhishek Bangera's Sai Physiotheraphy clinic’s website",
+      name: "Physiotherapy clinic's website",
+      description: "Physiotherapist Dr Abhishek Bangera's Sai Physiotherapy clinic’s website",
       link: "https://drbangera.com",
     },
     {
