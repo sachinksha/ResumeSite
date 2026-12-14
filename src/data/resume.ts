@@ -188,18 +188,21 @@ export const resume: Resume = {
       link: "https://rummy.sachinkiranshah.com",
       source: "https://github.com/sachinksha/spicy-rummy",
       statsApp: "spicy-rummy",
+      page: "spicy-rummy",
     },
     {
       name: "Ludo (Game)",
       description: "A browser Ludo game built with React, TypeScript, Vite and Zustand. Play on one device against bots and friends, or online with an invite link.",
       link: "https://ludo.sachinkiranshah.com/",
       statsApp: "ludo",
+      page: "ludo",
     },
     {
       name: "Star Hop (Game)",
       description: "A browser marble race game for 2 to 6 players, built with React, TypeScript, Vite and Zustand. Bring your four marbles out of base, race them round the board, take shortcuts across the stars and through the centre, bump opponents back to base, and get all four home first.",
       link: "https://starhop.sachinkiranshah.com/",
       statsApp: "star-hop",
+      page: "star-hop",
     },
     {
       name: "game-telemetry",
@@ -230,7 +233,7 @@ export const resume: Resume = {
     {
       name: "ResumeSite",
       description: "This site: my CV in Vue 3 and TypeScript, rendered from one typed data file, with live play numbers for my games",
-      link: "https://resume-sachin-kiran-shah.vercel.app/",
+      link: "https://sachinkiranshah.com/",
       source: "https://github.com/sachinksha/ResumeSite",
     },
     {

@@ -8,6 +8,16 @@ My CV as a web page: **[resume-sachin-kiran-shah.vercel.app](https://resume-sach
 2. When the Word CV changes, export it to PDF and replace `public/Sachin_Kiran_Shah_CV.pdf`.
 3. Push to `main`. Vercel deploys it.
 
+## Project pages
+
+Each project with screenshots has a page at `/projects/<id>`, and `/projects` lists them all.
+
+1. Add an entry to [`src/data/projects.ts`](src/data/projects.ts) (typed by [`src/types/project.ts`](src/types/project.ts)): tagline, summary, features, how it's built, tech, links.
+2. Put its screenshots in `public/projects/<id>/` as WebP (about 1280 px wide for desktop shots, 780 px for phone shots).
+3. Link it from the CV with `page: "<id>"` on its entry in `src/data/resume.ts`.
+
+The app picks the page from the address (`src/route.ts`). At build time `vite.config.ts` also writes `projects/<id>/index.html` with the page's own title and link preview, so a shared link shows the project rather than the CV.
+
 ## Develop
 
 ```sh

@@ -4,6 +4,7 @@
     <p v-if="project.description" class="project-desc">{{ project.description }}</p>
     <p v-if="stats" class="project-stats">{{ describeStats(stats) }}</p>
     <div class="project-links">
+      <a v-if="project.page" :href="`/projects/${project.page}`" class="project-link details">Screenshots and details</a>
       <a :href="project.link" target="_blank" rel="noopener noreferrer" class="project-link">
         {{ project.link }}
       </a>
@@ -64,5 +65,9 @@ const stats = usePlayStats(() => props.project.statsApp)
 .project-link {
   font-size: var(--font-size-sm);
   text-decoration: none;
+}
+
+.project-link.details {
+  font-weight: 600;
 }
 </style>

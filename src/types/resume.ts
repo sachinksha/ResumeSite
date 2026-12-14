@@ -88,6 +88,8 @@ export interface Project {
   source?: string
   /** The app's id in game-telemetry, to show live play numbers. */
   statsApp?: string
+  /** The id of its page at /projects/<id> (src/data/projects.ts), when it has one. */
+  page?: string
 }
 
 export interface Interest {
