@@ -237,8 +237,8 @@ export const resume: Resume = {
       source: "https://github.com/sachinksha/ResumeSite",
     },
     {
-      name: "Physiotheraphy doctor's website",
-      description: "Sai Physiotheraphy clinic’s website",
+      name: "Physiotheraphy clinic's website",
+      description: "Physiotherapist Dr Abhishek Bangera's Sai Physiotheraphy clinic’s website",
       link: "https://drbangera.com",
     },
     {
@@ -253,7 +253,7 @@ export const resume: Resume = {
     },
     {
       name: "Artist's website",
-      description: "Multi talented artist plus doctor’s art work website",
+      description: "Multi talented artist plus doctor - Dr Shailaja Prashanth's art work website",
       link: "https://drspaintbrush.com",
     },
     {
@@ -271,7 +271,7 @@ export const resume: Resume = {
     { name: "Running", description: "Ran 3 half marathons. Best time 02:04:05 hrs" },
     { name: "Indian Mace Work", description: "Tagda Raho - the traditional indian workout" },
     { name: "Travel", description: "Travelled to 10+ countries. Mostly within Asia. Prefer slow travel" },
-    { name: "Hiking", description: "Did two Himalayan treks, and various small treks in the western ghats" },
+    { name: "Hiking", description: "Did three Himalayan treks, and various small treks in the western ghats" },
     { name: "Languages", description: "Love to learn languages" },
     { name: "Vedic Mantra Chanting" },
     { name: "Vegetarianism" },
