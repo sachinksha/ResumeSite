@@ -184,7 +184,7 @@ export const projects: ProjectPage[] = [
     tagline: 'Plan an Indian equity trade: net profit, stop-loss and break-even after every charge.',
     summary: [
       'Enter a stock, buy price and quantity, then set a target and a stop-loss by price, by rupees or by net percentage. The estimator works out the other two and shows the gross amount, every charge and tax, and the net result, for delivery or intraday trades.',
-      'It runs entirely in the browser: nothing is sent anywhere. It is for educational purposes only and is not investment advice; I am not a SEBI-registered adviser, and charges are estimates that can differ from a broker\'s contract note.',
+      'The calculations run entirely in the browser, and your trades are never sent anywhere; the site only counts anonymous page views, with no cookies. It is for educational purposes only and is not investment advice; I am not a SEBI-registered adviser, and charges are estimates that can differ from a broker\'s contract note.',
     ],
     features: [
       'Two-way inputs: change the target price, the desired net profit or the net return %, and the others follow. The same for the stop-loss.',
