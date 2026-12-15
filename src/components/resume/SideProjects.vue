@@ -30,6 +30,7 @@
           <span class="compact-desc">{{ p.description }}</span>
           <span class="compact-links">
             <a :href="p.link" target="_blank" rel="noopener noreferrer">{{ shortUrl(p.link) }}</a>
+            <a v-if="p.page && projectById(p.page)" :href="`/projects/${p.page}/`">Screenshots and details</a>
           </span>
         </li>
       </ul>
@@ -50,7 +51,7 @@ const props = defineProps<{
 // Projects with a page get a picture card that opens it; the tagline and cover come from that page.
 const featured = computed(() =>
   props.projects
-    .filter((p) => p.page && projectById(p.page))
+    .filter((p) => p.page && projectById(p.page) && !p.client)
     .map((p) => {
       const page = projectById(p.page!)!
       return {

@@ -244,12 +244,14 @@ export const resume: Resume = {
       name: "Physiotherapy clinic's website",
       description: "Physiotherapist Dr Abhishek Bangera's Sai Physiotherapy clinic’s website",
       link: "https://drbangera.com",
+      page: "drbangera",
       client: true,
     },
     {
       name: "Ashtanga Yoga Guru’s website",
       description: "Yoga master Gururaja Anemajal’s website",
       link: "https://www.ashtangayogakendra.com/",
+      page: "ashtanga-yoga-kendra",
       client: true,
     },
     {
@@ -262,6 +264,7 @@ export const resume: Resume = {
       name: "Artist's website",
       description: "Multi talented artist plus doctor - Dr Shailaja Prashanth's art work website",
       link: "https://drspaintbrush.com",
+      page: "drspaintbrush",
       client: true,
     },
     {

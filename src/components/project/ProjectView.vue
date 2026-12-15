@@ -7,7 +7,7 @@
       <p class="tagline">{{ project.tagline }}</p>
       <p v-if="stats" class="stats">{{ describeStats(stats) }}</p>
       <div class="actions">
-        <a v-if="project.links.live" :href="project.links.live" class="button primary" target="_blank" rel="noopener">{{ project.kind === 'game' ? 'Play now' : 'Open it' }}</a>
+        <a v-if="project.links.live" :href="project.links.live" class="button primary" target="_blank" rel="noopener">{{ project.kind === 'game' ? 'Play now' : project.kind === 'website' ? 'Visit the site' : 'Open it' }}</a>
         <a v-if="project.links.store" :href="project.links.store" class="button" target="_blank" rel="noopener">Get the app</a>
         <a v-if="project.links.source" :href="project.links.source" class="button" target="_blank" rel="noopener">Source code</a>
       </div>

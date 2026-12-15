@@ -247,6 +247,103 @@ export const projects: ProjectPage[] = [
     role: 'Designed and built by me.',
     licence: 'Open source (GPL-3.0)',
   },
+  // Websites built for clients, shown with their owners' permission (asked 2026-12-15).
+  {
+    id: 'drspaintbrush',
+    name: "Dr's Paint Brush",
+    kind: 'website',
+    tagline: 'An online gallery and quote-request shop for a Mysuru artist, with 140+ paintings kept in a Google Sheet.',
+    summary: [
+      "The website of Dr Shailaja Prashanth, a paediatrician and artist in Mysuru who paints in traditional Indian styles: Mysore, Tanjore, Ganjifa, Kerala Mural, Pattachitra and more. Visitors browse the paintings, read about each art form, and add the ones they like to a basket to ask for a quote.",
+      "There is no online payment. The owner manages her whole catalogue in a Google Sheet; the site picks up changes on its own, and quote requests arrive by email so she can reply with the final price, GST and shipping.",
+    ],
+    features: [
+      'A gallery of 140+ paintings with search, sorting, and filters for art type, shape, size, price and "price on request".',
+      'Every painting has its own item code and its own page.',
+      'Add paintings to a quote basket, then send one request with sizes and quantities; the visitor gets a confirmation email.',
+      'An Art Forms page that explains each style with a sample painting linked to the gallery, filtered to that style.',
+      'About, In the Press (newspaper coverage of her exhibitions) and contact pages.',
+      'Works on phones, with a basket bar that stays at the bottom of the screen.',
+    ],
+    engineering: [
+      'My own WordPress plugin on top of WooCommerce: it reads the published Google Sheet every 15 minutes and creates or updates a product per row, matched by item code.',
+      'Safe syncing: paintings removed from the sheet are set to draft, never deleted, and a broken or emptied sheet can\'t hide the catalogue. Rows with missing or doubtful data are flagged for the owner to fix in the sheet.',
+      'Checkout is switched off and replaced with a quote request: saved in WordPress, emailed to the owner and confirmed to the visitor.',
+      'Pricing rules kept in plain PHP with no WordPress calls, so they can be tested on their own: a listed price only covers the listed size, frame and glass; anything else is quoted.',
+      'Search engines get one correct product record per painting (price excluding GST, or no offer when the price is on request).',
+      'All the page content and images are mine too; WordPress, WooCommerce and the Customify theme are by their authors.',
+    ],
+    tech: ['WordPress', 'WooCommerce', 'PHP', 'Google Sheets', 'Customify theme', 'All in One SEO'],
+    screenshots: [
+      { src: '/projects/drspaintbrush/paintings.webp', alt: 'The Paintings page: a grid of paintings with titles, item codes and prices, under the search and filter panel', caption: 'The gallery: 142 paintings with item codes and prices, searchable and filterable.' },
+      { src: '/projects/drspaintbrush/paintings-phone.webp', alt: 'The paintings gallery on a phone, two paintings per row', caption: 'On a phone.', phone: true },
+      { src: '/projects/drspaintbrush/home.webp', alt: "The home page: an introduction to Dr's Paint Brush and links to the Art Forms, In the Press and Paintings pages", caption: 'The home page.' },
+      { src: '/projects/drspaintbrush/art-forms.webp', alt: 'The Art Forms page: Abstract, Chitara and Doodle art explained, with a framed doodle painting and a fusion painting as samples', caption: 'Art Forms: each style explained, with a sample painting that links to the gallery.' },
+    ],
+    links: { live: 'https://drspaintbrush.com/' },
+    role: "Built and maintained by me for Dr Shailaja Prashanth: the content, images, catalogue plugin and all the development.",
+  },
+  {
+    id: 'drbangera',
+    name: "Dr Bangera's Physiotherapy Clinic",
+    kind: 'website',
+    tagline: 'The website of a physiotherapy clinic with branches in Chembur and Matunga, Mumbai.',
+    summary: [
+      "The website of Dr Abhishek Bangera's Sai Physiotherapy Clinic. It tells patients what physiotherapy can do, which conditions the clinic treats, and how to reach either branch.",
+      'It also covers the clinic\'s work outside the clinic: corporate wellness sessions, physiotherapy for marathons and cyclothons, and physio camps.',
+    ],
+    features: [
+      'Treatment pages for the spine, joints, foot, sports injuries and work-related problems such as carpal tunnel syndrome.',
+      'A Therapy page explaining the methods used: manual therapy (McKenzie, Mulligan, Maitland) and exercise-based therapy.',
+      'Workshops: corporate wellness, marathons and cyclothons, and physio camps, each with photo galleries.',
+      'Patient education posts, clinic activities through the years, and patient testimonials.',
+      'Both branches\' phone numbers in the header of every page; works on phones.',
+    ],
+    engineering: [
+      'WordPress with the Customify theme, set up and configured by me.',
+      'All the page content and images arranged by me, with photo sliders for the treatment and workshop pages.',
+      'Plugins for testimonials, tabbed content and extra blocks; All in One SEO for search, and Google Analytics.',
+      'Kept up to date and maintained by me.',
+    ],
+    tech: ['WordPress', 'Customify theme', 'All in One SEO', 'Google Analytics'],
+    screenshots: [
+      { src: '/projects/drbangera/home.webp', alt: "The home page: the clinic's logo, both branches' phone numbers, the menu and a welcome text", caption: 'The home page, with both branches in the header.' },
+      { src: '/projects/drbangera/home-phone.webp', alt: 'The home page on a phone', caption: 'On a phone.', phone: true },
+      { src: '/projects/drbangera/therapy.webp', alt: 'The Therapy page explaining manual therapy techniques', caption: 'Therapy: the methods the clinic uses, explained for patients.' },
+    ],
+    links: { live: 'https://drbangera.com/' },
+    role: 'Built and maintained by me for Dr Abhishek Bangera: the content, images and all the development.',
+  },
+  {
+    id: 'ashtanga-yoga-kendra',
+    name: 'Ashtanga Yoga Kendra',
+    kind: 'website',
+    tagline: 'The website of an Ashtanga yoga school in HSR Layout, Bengaluru.',
+    summary: [
+      "The website of Ashtanga Yoga Kendra and its teacher, Gururaja Anemajal, who was introduced to yoga at the age of ten by his grandfather. It explains Ashtanga yoga and its lineage, and tells students when classes run and how to join.",
+      'Students check it for class timings and moon days, when there is no practice in the Ashtanga tradition.',
+    ],
+    features: [
+      'About pages on Ashtanga yoga, practice (abhyasa), prayer (prarthana) and the teacher.',
+      'Parampara: the lineage of teachers the method comes down through.',
+      'Class timings for the Mysore-style and led classes, in person and online.',
+      'A Moon Days calendar of new and full moon dates for Bengaluru.',
+      'An FAQ for new students and a Reach Us page; works on phones.',
+    ],
+    engineering: [
+      'WordPress with the Nirvana theme, set up and configured by me.',
+      'All the page content and images arranged by me.',
+      'Kept up to date and maintained by me, including the timings and moon-day dates.',
+    ],
+    tech: ['WordPress', 'Nirvana theme'],
+    screenshots: [
+      { src: '/projects/ashtanga-yoga-kendra/home.webp', alt: 'The home page: the Ashtanga Yoga Kendra banner, the menu, and an introduction to Ashtanga yoga', caption: 'The home page.' },
+      { src: '/projects/ashtanga-yoga-kendra/home-phone.webp', alt: 'The home page on a phone', caption: 'On a phone.', phone: true },
+      { src: '/projects/ashtanga-yoga-kendra/moon-days.webp', alt: 'The Moon Days page: links to new and full moon dates and a calendar for the month', caption: 'Moon Days: the dates with no practice.' },
+    ],
+    links: { live: 'https://www.ashtangayogakendra.com/' },
+    role: 'Built and maintained by me for Gururaja Anemajal: the content, images and all the development.',
+  },
 ]
 
 export const projectById = (id: string): ProjectPage | undefined => projects.find((p) => p.id === id)

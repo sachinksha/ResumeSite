@@ -44,7 +44,7 @@ function projectPages(): Plugin {
       if (!index || index.type !== 'asset') throw new Error('project pages: no index.html in the build')
       const html = String(index.source)
       const emit = (fileName: string, source: string) => this.emitFile({ type: 'asset', fileName, source })
-      emit('projects/index.html', withMeta(html, { title: 'Projects | Sachin Kiran Shah', description: 'Games and tools designed and built by Sachin Kiran Shah, with screenshots and how each is made.', path: '/projects/' }))
+      emit('projects/index.html', withMeta(html, { title: 'Projects | Sachin Kiran Shah', description: 'Games, tools and client websites designed and built by Sachin Kiran Shah, with screenshots and how each is made.', path: '/projects/' }))
       for (const p of projects) {
         // Link previews need a small JPEG or PNG (WhatsApp skips WebP and big files):
         // public/projects/<id>/preview.jpg, 1200×630, cut from the first desktop screenshot.
