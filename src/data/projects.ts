@@ -176,6 +176,8 @@ export const projects: ProjectPage[] = [
     links: { live: 'https://foliopulse.streamlit.app/', source: 'https://github.com/sachinksha/foliopulse' },
     role: 'Designed and built by me, for my own use.',
     licence: 'Open source (GPL-3.0)',
+    // Never monetised: market data for personal use only, and it must not look like paid advice.
+    support: false,
   },
   {
     id: 'equity-trade-estimator',

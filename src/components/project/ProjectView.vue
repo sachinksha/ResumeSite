@@ -39,6 +39,20 @@
       <TagList :items="project.tech" />
     </section>
 
+    <section v-if="showSupport" class="support no-print" aria-labelledby="support-title">
+      <h2 id="support-title">Support the developer</h2>
+      <p>{{ project.name }} is free. If you find it useful, you can chip in towards keeping it running and building more. It's entirely optional and doesn't unlock anything.</p>
+      <div class="support-ways">
+        <a :href="SUPPORT.kofi" class="button primary" target="_blank" rel="noopener">Support on Ko-fi</a>
+        <details>
+          <summary>From India: UPI</summary>
+          <img :src="SUPPORT.upiQr" :alt="`UPI QR code for ${SUPPORT.upiId}`" width="160" height="160" loading="lazy" />
+          <p><code>{{ SUPPORT.upiId }}</code></p>
+        </details>
+      </div>
+      <p class="support-note">Payments go straight to me through Ko-fi or your UPI app; this site never sees your card or bank details.</p>
+    </section>
+
     <footer class="credit">
       <p>{{ project.licence ? `${project.role} ${project.licence}.` : project.role }}</p>
       <p><a href="/">Sachin Kiran Shah</a>: frontend engineering lead. <a href="/projects/">More projects</a></p>
@@ -47,11 +61,14 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
 import type { ProjectPage } from '../../types/project'
 import { describeStats, usePlayStats } from '../../composables/usePlayStats'
 import TagList from '../resume/TagList.vue'
+import { SUPPORT } from '../../data/support'
 
 const props = defineProps<{ project: ProjectPage }>()
+const showSupport = computed(() => props.project.support !== false && props.project.kind !== 'website')
 const stats = usePlayStats(() => props.project.statsApp)
 </script>
 
@@ -88,6 +105,10 @@ h2 { font-size: var(--font-size-xl); margin-bottom: var(--spacing-sm); }
 .summary + .summary { margin-top: var(--spacing-sm); }
 ul { list-style: disc; padding-left: 1.4rem; margin-bottom: var(--spacing-md); }
 li { margin: var(--spacing-xs) 0; }
+.support-ways { display: flex; flex-wrap: wrap; align-items: start; gap: var(--spacing-md); margin: var(--spacing-sm) 0; }
+.support-ways summary { cursor: pointer; padding: var(--spacing-sm) 0; font-weight: 600; }
+.support-ways img { width: 160px; height: 160px; margin-top: var(--spacing-xs); background: #fff; box-shadow: none; }
+.support-note { font-size: var(--font-size-sm); color: var(--color-text-secondary); }
 .credit { margin-top: var(--spacing-2xl); padding-top: var(--spacing-md); border-top: 1px solid var(--color-border); font-size: var(--font-size-sm); color: var(--color-text-secondary); }
 .credit p + p { margin-top: var(--spacing-xs); }
 </style>

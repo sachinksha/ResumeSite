@@ -38,4 +38,6 @@ export interface ProjectPage {
   licence?: string
   /** The app's id in game-telemetry, to show live play numbers. */
   statsApp?: string
+  /** false hides "Support the developer" (FolioPulse; client websites never show it). */
+  support?: boolean
 }
