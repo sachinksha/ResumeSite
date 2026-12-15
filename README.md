@@ -36,6 +36,16 @@ npm run build    # type-check (vue-tsc) and build to dist/
 - **Print:** `print.css` hides the header and keeps sections together, so printing the page also works.
 - **Live play numbers:** projects with a `statsApp` id show games played and countries from [game-telemetry](https://github.com/sachinksha/game-telemetry), cached for hours and hidden until there are games.
 
+## Versions
+
+Each release has a version number (`version` in package.json) and a git tag like `v1.2.0`. The site doesn't show it. Every push to `main` still deploys; the commit tells those deploys apart, and the version names the releases worth naming.
+
+- **Patch** (1.0.**1**): fixes only.
+- **Minor** (1.**1**.0): something new or changed that visitors would notice.
+- **Major** (**2**.0.0): page addresses change, so old links break.
+
+To release, with everything committed: `npm version patch` (or `minor`, `major`) updates package.json, commits and tags it; then `git push --follow-tags`. Pushing a tag on its own never deploys.
+
 ## License
 
 All rights reserved: you may read the source here, but not copy or republish the site. Versions up to and including commit `ce2c60e` were released under the GPL v3. See [LICENSE](LICENSE).
