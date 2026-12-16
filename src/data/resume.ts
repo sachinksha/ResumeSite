@@ -208,6 +208,13 @@ export const resume: Resume = {
       name: "game-telemetry",
       description: "Free, privacy-first analytics and bug reports shared by my games: a Cloudflare Worker and D1 (SQLite) collector, a 2.5 KB batching browser client, and versioned raw events analysed with SQL.",
       link: "https://github.com/sachinksha/game-telemetry",
+      page: "game-telemetry",
+    },
+    {
+      name: "System Design Case Studies",
+      description: "System design problems solved in depth, starting with a WhatsApp-style chat system: ordering, offline sync, group fan-out, data model, APIs and decision records.",
+      link: "https://github.com/sachinksha/system-design-case-studies",
+      page: "system-design-case-studies",
     },
     {
       name: "FolioPulse",
@@ -242,7 +249,7 @@ export const resume: Resume = {
     },
     {
       name: "Ashtanga Yoga Master's website",
-      description: "Yoga Guru Sharath Jois’s website: season registration for students from all over the world, with random, automated enrolment into limited places, and a directory of 1,000+ authorised teachers that I built and maintain",
+      description: "Yoga Guru Sharath Jois’s website: season registration for students from all over the world, with random, automated enrolment into limited places, and a directory of 1,000+ authorised teachers that I built",
       link: "https://sharathyogacentre.com/",
       page: "sharath-yoga-centre",
       client: true,

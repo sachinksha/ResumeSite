@@ -14,7 +14,7 @@
     </ul>
     <template v-if="clients.length">
       <h2>Websites for clients</h2>
-      <p class="intro">Built and looked after for their owners, and shown here with their permission.</p>
+      <p class="intro">Built for their owners, most of them still looked after by me, and shown here with their permission.</p>
       <ul class="cards">
         <li v-for="p in clients" :key="p.id">
           <a :href="`/projects/${p.id}/`" class="card">

@@ -247,6 +247,70 @@ export const projects: ProjectPage[] = [
     role: 'Designed and built by me.',
     licence: 'Open source (GPL-3.0)',
   },
+  {
+    id: 'game-telemetry',
+    name: 'game-telemetry',
+    kind: 'tool',
+    tagline: 'Free, privacy-first analytics and bug reports shared by my games, on Cloudflare\'s free plan.',
+    summary: [
+      'The analytics and bug-report service behind Spicy Rummy, Ludo and Star Hop. It tells me how many people play, where from, on which devices, whether games get finished, how often each bot wins, and which errors and reported problems to fix first.',
+      'It also serves the list of projects the games link to and the settings of their Support sheet, so changing a link or a UPI ID is one deploy instead of a release of every game.',
+    ],
+    features: [
+      'No cookies, no accounts and no IP addresses stored; players can opt out, and browsers that send Global Privacy Control or Do Not Track are never tracked.',
+      'Errors caught automatically and grouped by fingerprint, so the same bug from many players counts once and the widest is fixed first.',
+      '"Report a problem" in every game sends a category, the player\'s message and the recent game context; Rummy reports can be replayed move by move.',
+      'Twelve saved SQL queries, one per question: players, countries, devices, setups, completion, winners, where players stop, errors, reports, traffic and return rate.',
+      'Public totals (games played, countries) shown live on the games\' pages on this site.',
+    ],
+    engineering: [
+      'One Cloudflare Worker with a D1 (SQLite) database, both on the free plan; about 10,000 sessions a day fit in its limits.',
+      'A dependency-free browser client (2.5 KB gzipped) that queues events in localStorage and sends them in batches, with sendBeacon when the tab is hidden.',
+      'Events are sent as text/plain JSON, so there is no CORS preflight request.',
+      'Versioned raw events, analysed later with SQL rather than counted up front, so new questions work on old data.',
+      'Tests run the Worker against real SQLite and the client in jsdom, and check that every saved query still runs.',
+    ],
+    tech: ['TypeScript', 'Cloudflare Workers', 'D1 (SQLite)', 'SQL', 'Wrangler', 'Vitest'],
+    screenshots: [
+      { src: '/projects/game-telemetry/readme.webp', alt: 'The README on GitHub: the collector, client and analysis described, and the table of endpoints', caption: 'How it fits together, and its four endpoints.' },
+      { src: '/projects/game-telemetry/queries.webp', alt: 'The README\'s table of questions and the saved SQL query that answers each one, followed by how errors and bug reports are handled', caption: 'One saved query per question, and how errors and bug reports are triaged.' },
+    ],
+    links: { source: 'https://github.com/sachinksha/game-telemetry' },
+    role: 'Designed and built by me.',
+    licence: 'Open source (GPL-3.0)',
+  },
+  {
+    id: 'system-design-case-studies',
+    name: 'System Design Case Studies',
+    kind: 'writing',
+    tagline: 'System design problems solved in depth, starting with a WhatsApp-style chat system.',
+    summary: [
+      'Written case studies of system design problems, each worked through the way a real design is: problem and assumptions, requirements and capacity, architecture, low-level design, APIs, data model, workflows, failure handling, and the decisions with their reasons.',
+      'The first, a chat system for 1:1 and group messaging, runs to 16 documents, four decision records and real database schemas.',
+    ],
+    features: [
+      'Chat system: an inbox of conversations, unbounded history, real-time delivery across devices, ordering under concurrency, offline catch-up and group chat.',
+      'Focused on the hard parts: message ordering, catching up after days offline without gaps or duplicates, fan-out to large groups, and membership changes racing with messages.',
+      'A table of every decision, linked to the document that argues it.',
+      'Architecture and workflow diagrams written in Mermaid, so they render on GitHub.',
+      'Every problem follows one template, so the solutions stay comparable.',
+    ],
+    engineering: [
+      'Ordering by a per-conversation sequence number allocated from leased blocks; client timestamps are never used.',
+      'Hybrid fan-out: on write for direct chats and groups up to 256, pull-based for larger groups.',
+      'Offline sync from a per-user event log with a cursor, plus per-conversation gap-filling as a safety net.',
+      'Messages in ScyllaDB/Cassandra in bounded partitions; users, conversations and membership in PostgreSQL; Redis for caches and sessions.',
+      'Decisions recorded as ADRs, every estimate states its inputs, and the PostgreSQL and Cassandra schema files are meant to be applied, not just read.',
+    ],
+    tech: ['System design', 'Mermaid', 'PostgreSQL', 'Cassandra / ScyllaDB', 'Redis', 'Kafka', 'WebSockets'],
+    screenshots: [
+      { src: '/projects/system-design-case-studies/high-level-design.webp', alt: 'The chat system\'s high-level design: clients, edge, realtime gateways, core services and data stores, with the connections between them', caption: 'The chat system\'s high-level design.' },
+      { src: '/projects/system-design-case-studies/decisions.webp', alt: 'The table of decisions on GitHub: ordering, idempotency, message storage, fan-out, live delivery, offline catch-up, inbox, membership, metadata and frontend', caption: 'Every decision, with the document that argues it.' },
+    ],
+    links: { source: 'https://github.com/sachinksha/system-design-case-studies' },
+    role: 'Written by me.',
+    licence: 'All rights reserved (free to read)',
+  },
   // Websites built for clients, shown with their owners' permission (asked 2026-12-15).
   {
     id: 'sharath-yoga-centre',
@@ -255,7 +319,7 @@ export const projects: ProjectPage[] = [
     tagline: 'The website of the Ashtanga yoga shala in Mysuru, with season registration for students from all over the world and a directory of 1,000+ authorised teachers.',
     summary: [
       "The website of Sharath Yoga Centre, the shala of Paramaguru R Sharath Jois in Mysuru. Students from all over the world come to practise there for a season of a few months each year, and the site is where they apply, read the shala's guidelines and news, and find authorised teachers near them.",
-      "Registration opened to the whole world at once, and the first version of the site crashed under the traffic, so I redesigned how enrolment works. I also built and keep up the worldwide list of teachers authorised or certified by the shala.",
+      "Registration opened to the whole world at once, and the first version of the site crashed under the traffic, so I redesigned how enrolment works. I also built the worldwide list of teachers authorised or certified by the shala.",
     ],
     features: [
       'Season registration: students apply within a 12-hour window and choose to study for 1, 2 or 3 months.',
@@ -268,9 +332,8 @@ export const projects: ProjectPage[] = [
     engineering: [
       'Registration redesigned for a worldwide rush: instead of first come, first served, which crashed the site, applications are collected over a 12-hour window, so the load is spread out and nobody gains by being first.',
       'An automated back-end enrolment: it randomises the applications, then fills a limited number of practice places month by month, handling 1, 2 and 3-month stays and overlapping applications.',
-      'The teachers directory built from an older list: cleaned up and put into a consistent structure (name, country, contact details, website), then kept up to date by me from teachers\' update forms.',
+      'The teachers directory built from an older list: cleaned up and put into a consistent structure (name, country, contact details, website), with forms for teachers to send their updates.',
       'WordPress with the Customify theme; Contact Form 7 with conditional fields for the forms; Business Directory Plugin for the teacher listings; a GDPR cookie notice.',
-      'All set up, maintained and kept up to date by me, season after season.',
     ],
     tech: ['WordPress', 'Customify theme', 'Contact Form 7', 'Business Directory Plugin', 'Smart Slider 3'],
     screenshots: [
@@ -279,7 +342,7 @@ export const projects: ProjectPage[] = [
       { src: '/projects/sharath-yoga-centre/home.webp', alt: 'The home page: a photo of Sharath Jois and a notice that registration for the 2026 season is closed and students will be selected at random', caption: 'The home page after a season\'s registration closed: students are selected at random.' },
     ],
     links: { live: 'https://sharathyogacentre.com/' },
-    role: 'Built and maintained by me for Sharath Yoga Centre: the registration system, the teachers directory, the forms and all the development.',
+    role: 'Built by me for Sharath Yoga Centre: the registration system, the teachers directory, the forms and all the development.',
   },
   {
     id: 'drspaintbrush',
