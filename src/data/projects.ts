@@ -255,7 +255,7 @@ export const projects: ProjectPage[] = [
     tagline: 'The website of the Ashtanga yoga shala in Mysuru, with season registration for students from all over the world and a directory of 1,000+ authorised teachers.',
     summary: [
       "The website of Sharath Yoga Centre, the shala of Paramaguru R Sharath Jois in Mysuru. Students from all over the world come to practise there for a season of a few months each year, and the site is where they apply, read the shala's guidelines and news, and find authorised teachers near them.",
-      "This is the most complex website I have built and run. Registration opened to the whole world at once, and the first version of the site crashed under the traffic, so I redesigned how enrolment works. I also built and keep up the worldwide list of teachers authorised or certified by the shala.",
+      "Registration opened to the whole world at once, and the first version of the site crashed under the traffic, so I redesigned how enrolment works. I also built and keep up the worldwide list of teachers authorised or certified by the shala.",
     ],
     features: [
       'Season registration: students apply within a 12-hour window and choose to study for 1, 2 or 3 months.',
