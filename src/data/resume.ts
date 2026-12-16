@@ -241,6 +241,13 @@ export const resume: Resume = {
       source: "https://github.com/sachinksha/ResumeSite",
     },
     {
+      name: "Ashtanga Yoga Master's website",
+      description: "Yoga Guru Sharath Jois’s website: season registration for students from all over the world, with random, automated enrolment into limited places, and a directory of 1,000+ authorised teachers that I built and maintain",
+      link: "https://sharathyogacentre.com/",
+      page: "sharath-yoga-centre",
+      client: true,
+    },
+    {
       name: "Physiotherapy clinic's website",
       description: "Physiotherapist Dr Abhishek Bangera's Sai Physiotherapy clinic’s website",
       link: "https://drbangera.com",
@@ -258,6 +265,7 @@ export const resume: Resume = {
       name: "Ashtanga Yoga Teacher’s website",
       description: "Ashtanga Yoga teacher - Sejal Gupta’s website",
       link: "https://sejalyoga.com/",
+      page: "sejalyoga",
       client: true,
     },
     {
@@ -265,12 +273,6 @@ export const resume: Resume = {
       description: "Multi talented artist plus doctor - Dr Shailaja Prashanth's art work website",
       link: "https://drspaintbrush.com",
       page: "drspaintbrush",
-      client: true,
-    },
-    {
-      name: "Ashtanga Yoga Master's website",
-      description: "Yoga Guru Sharath Jois’s website – featuring registration and list of authorised teachers all over the world",
-      link: "https://sharathyogacentre.com",
       client: true,
     },
   ],
@@ -290,5 +292,5 @@ export const resume: Resume = {
     { name: "Vipassana Meditation" },
   ],
   personalDetails: [{ label: "Address", value: "Mysuru, Karnataka, India" }, { label: "Notice Period", value: "Immediate joiner" }],
-  lastUpdated: "2026-12-11",
+  lastUpdated: "2026-12-16",
 }

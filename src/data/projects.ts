@@ -249,6 +249,39 @@ export const projects: ProjectPage[] = [
   },
   // Websites built for clients, shown with their owners' permission (asked 2026-12-15).
   {
+    id: 'sharath-yoga-centre',
+    name: 'Sharath Yoga Centre',
+    kind: 'website',
+    tagline: 'The website of the Ashtanga yoga shala in Mysuru, with season registration for students from all over the world and a directory of 1,000+ authorised teachers.',
+    summary: [
+      "The website of Sharath Yoga Centre, the shala of Paramaguru R Sharath Jois in Mysuru. Students from all over the world come to practise there for a season of a few months each year, and the site is where they apply, read the shala's guidelines and news, and find authorised teachers near them.",
+      "This is the most complex website I have built and run. Registration opened to the whole world at once, and the first version of the site crashed under the traffic, so I redesigned how enrolment works. I also built and keep up the worldwide list of teachers authorised or certified by the shala.",
+    ],
+    features: [
+      'Season registration: students apply within a 12-hour window and choose to study for 1, 2 or 3 months.',
+      'Fair selection: applications are picked at random by an automated process to match the shala\'s capacity, and only selected students get a confirmation email.',
+      'A Teachers Directory of over 1,000 authorised and certified teachers in about 70 countries, browsable by continent and country and searchable by name.',
+      'Forms for listed teachers to send changes to their contact details and websites, and a notice that gathered the data for the first listing.',
+      'Pages on the shala, its etiquette and guidelines, moon days and holidays, leave applications, philosophy and Sanskrit classes, the Jois family, news and FAQs.',
+      'Works on phones.',
+    ],
+    engineering: [
+      'Registration redesigned for a worldwide rush: instead of first come, first served, which crashed the site, applications are collected over a 12-hour window, so the load is spread out and nobody gains by being first.',
+      'An automated back-end enrolment: it randomises the applications, then fills a limited number of practice places month by month, handling 1, 2 and 3-month stays and overlapping applications.',
+      'The teachers directory built from an older list: cleaned up and put into a consistent structure (name, country, contact details, website), then kept up to date by me from teachers\' update forms.',
+      'WordPress with the Customify theme; Contact Form 7 with conditional fields for the forms; Business Directory Plugin for the teacher listings; a GDPR cookie notice.',
+      'All set up, maintained and kept up to date by me, season after season.',
+    ],
+    tech: ['WordPress', 'Customify theme', 'Contact Form 7', 'Business Directory Plugin', 'Smart Slider 3'],
+    screenshots: [
+      { src: '/projects/sharath-yoga-centre/teachers.webp', alt: 'The Teachers Directory: a search box and the authorised teachers counted by continent and country, with the shala blog and announcements alongside', caption: 'The Teachers Directory: over 1,000 authorised and certified teachers by country.' },
+      { src: '/projects/sharath-yoga-centre/teachers-phone.webp', alt: 'The Teachers Directory on a phone', caption: 'On a phone.', phone: true },
+      { src: '/projects/sharath-yoga-centre/home.webp', alt: 'The home page: a photo of Sharath Jois and a notice that registration for the 2026 season is closed and students will be selected at random', caption: 'The home page after a season\'s registration closed: students are selected at random.' },
+    ],
+    links: { live: 'https://sharathyogacentre.com/' },
+    role: 'Built and maintained by me for Sharath Yoga Centre: the registration system, the teachers directory, the forms and all the development.',
+  },
+  {
     id: 'drspaintbrush',
     name: "Dr's Paint Brush",
     kind: 'website',
@@ -343,6 +376,39 @@ export const projects: ProjectPage[] = [
     ],
     links: { live: 'https://www.ashtangayogakendra.com/' },
     role: 'Built and maintained by me for Gururaja Anemajal: the content, images and all the development.',
+  },
+  {
+    id: 'sejalyoga',
+    name: 'Sejal Yoga',
+    kind: 'website',
+    tagline: 'The website of Sejal Gupta, an authorised Ashtanga yoga teacher in Mumbai.',
+    summary: [
+      'The website of Sejal Gupta, a Mumbai-based Ashtanga yoga teacher authorised by Sharath Yoga Centre, Mysuru, who also speaks, writes, and runs workshops and retreats in India, France and the USA.',
+      'It introduces her and her practice, shows her past workshops and retreats in photos, and collects her press coverage and what her students say.',
+    ],
+    features: [
+      'A home page of full-width photo slides.',
+      'About: her story, her practice and the eight limbs of Ashtanga yoga.',
+      'Archives: photo galleries of her workshops, the "Quintessence" yoga festival, talks, and her "Yoga Escapes" retreats.',
+      'In the Press: magazine articles and a newspaper feature from Corsica, France, with an English translation.',
+      'Students Speak: testimonials from her students.',
+      'Her email, phone and social links on every page; works on phones.',
+    ],
+    engineering: [
+      'WordPress with the Customify theme, set up and configured by me.',
+      'Photo sliders and galleries with Smart Slider 3.',
+      'All the page content and images arranged by me.',
+      'Kept up to date and maintained by me.',
+    ],
+    tech: ['WordPress', 'Customify theme', 'Smart Slider 3'],
+    screenshots: [
+      { src: '/projects/sejalyoga/home.webp', alt: 'The home page: the SejalYoga name, the menu, and a full-width photo of Sejal in a standing pose by a lake', caption: 'The home page.' },
+      { src: '/projects/sejalyoga/home-phone.webp', alt: 'The home page on a phone', caption: 'On a phone.', phone: true },
+      { src: '/projects/sejalyoga/about.webp', alt: 'The About page: the heading About Sejal over a photo of her practising on a paddle board at sea', caption: 'About: her story and her practice.' },
+      { src: '/projects/sejalyoga/archives.webp', alt: 'The Archives page: a photo slider of a yoga workshop at the Quintessence yoga festival', caption: 'Archives: photos of her workshops and retreats.' },
+    ],
+    links: { live: 'https://sejalyoga.com/' },
+    role: 'Built and maintained by me for Sejal Gupta: the content, images and all the development.',
   },
 ]
 
