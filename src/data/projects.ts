@@ -26,10 +26,10 @@ export const projects: ProjectPage[] = [
       'Event-sourced: every game is a seed plus a log of actions, which gives undo, saved games, replays and server recovery for free.',
       'Hidden information is enforced in one place: each player, bot and network message only ever sees a per-seat view.',
       'An exact hand solver shared by the hard bot, Auto-arrange and the end-of-deal scoring.',
-      'Node and WebSocket game server on Fly.io: rooms, seat tokens, rate limits, and rooms saved to disk.',
+      'WebSocket game server on Cloudflare Workers, one Durable Object per room: seat tokens, rate limits, hibernating sockets, and moves saved in SQLite.',
       'Hundreds of unit tests (Vitest, with property-based tests) plus Playwright browser tests for drag and drop, keyboard, phones and online play.',
     ],
-    tech: ['TypeScript', 'React', 'Vite', 'Node.js', 'WebSockets', 'Fly.io', 'Vitest', 'Playwright'],
+    tech: ['TypeScript', 'React', 'Vite', 'Node.js', 'WebSockets', 'Cloudflare Workers', 'Durable Objects', 'Vitest', 'Playwright'],
     screenshots: [
       { src: '/projects/spicy-rummy/game.webp', alt: 'A three-player rummy table: two spice-named bots, the stock and open pile, and the player\'s hand with an impure sequence grouped', caption: 'A deal against two bots, with a group formed and the game log alongside.' },
       { src: '/projects/spicy-rummy/game-phone.webp', alt: 'The same game on a phone screen', caption: 'On a phone.', phone: true },
